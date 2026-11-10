@@ -26,7 +26,6 @@
 
             record.JjDecisionDate = record.JjDecisionDate.UtcToLocalTime(timeZone);
             record.SubmittedTs = record.SubmittedTs.UtcToLocalTime(timeZone);
-            record.VtcAssignedTs = record.VtcAssignedTs.UtcToLocalTime(timeZone);
 
             record.JjDisputedCounts?.UtcToLocalTime(timeZone);
         }
@@ -54,7 +53,6 @@
 
             record.JjDecisionDate = record.JjDecisionDate.LocalToUtcTime(timeZone);
             record.SubmittedTs = record.SubmittedTs.LocalToUtcTime(timeZone);
-            record.VtcAssignedTs = record.VtcAssignedTs.LocalToUtcTime(timeZone);
 
             record.JjDisputedCounts?.LocalToUtcTime(timeZone);
         }
@@ -142,7 +140,6 @@
 
             record.SubmittedTs = record.SubmittedTs.UtcToLocalTime(timeZone);
             record.JjDecisionDate = record.JjDecisionDate.UtcToLocalTime(timeZone);
-            record.VtcAssignedTs = record.VtcAssignedTs.UtcToLocalTime(timeZone);
         }
 
 

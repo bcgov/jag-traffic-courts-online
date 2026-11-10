@@ -19,6 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import ca.bc.gov.open.jag.tco.oracledataapi.error.NotAllowedException;
@@ -61,6 +62,9 @@ public class JJDisputeService {
 
 	@Autowired
 	private JJDisputeRemarkRepository jjDisputeRemarkRepository;
+
+	@Value("${cronjob.jj-dispute.unassign.timeout-minutes:30}")
+	private int unassignTimeoutMinutes;
 
 	/**
 	 * Retrieves a {@link JJDispute} record by ticketNumber, delegating to CrudRepository
@@ -113,14 +117,12 @@ public class JJDisputeService {
 	}
 
 	/**
-	 * Unassigns all JJDisputes whose assignedTs is older than 1 hour ago, resetting the assignedTo and assignedTs fields.
-	 * @return number of records modified.
+	 * Unassigns all JJDisputes whose assignedTs is older than cronjob.jj-dispute.unassign.timeout-minutes ago, resetting the assignedTo and assignedTs fields.
 	 */
 	public void unassignJJDisputes() {
-		// Find all Disputes with an assignedTs older than 1 hour ago.
-		Date hourAgo = DateUtils.addHours(new Date(), -1);
-		logger.debug("Unassigning all jj-disputes older than {}", StructuredArguments.value("date", hourAgo.toInstant()));
-		jjDisputeRepository.unassignJJDisputeVtc(null, hourAgo);
+		Date olderThan = DateUtils.addMinutes(new Date(), -unassignTimeoutMinutes);
+		logger.debug("Unassigning all jj-disputes older than {}", StructuredArguments.value("date", olderThan.toInstant()));
+		jjDisputeRepository.unassignJJDisputeVtc(null, olderThan);
 	}
 
 	/**

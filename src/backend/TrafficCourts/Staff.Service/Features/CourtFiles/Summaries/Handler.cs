@@ -5,6 +5,7 @@ using TrafficCourts.Coms.Client;
 using TrafficCourts.Domain.Models;
 using TrafficCourts.OrdsDataService;
 using TrafficCourts.OrdsDataService.Tco;
+using TrafficCourts.Staff.Service.Services;
 
 namespace TrafficCourts.Staff.Service.Features.CourtFiles.Summaries;
 
@@ -13,11 +14,13 @@ public class Handler : IRequestHandler<Request, Response>
     private readonly IDisputeCaseFileSummaryRepository _repository;
     private readonly Serilog.ILogger _logger;
     private readonly IObjectManagementService _objectManagementService;
+    private readonly AssignmentTimeouts _assignmentTimeouts;
 
-    public Handler(IDisputeCaseFileSummaryRepository repository, IObjectManagementService objectManagementService, Serilog.ILogger logger)
+    public Handler(IDisputeCaseFileSummaryRepository repository, IObjectManagementService objectManagementService, AssignmentTimeouts assignmentTimeouts, Serilog.ILogger logger)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
         _objectManagementService = objectManagementService ?? throw new ArgumentNullException(nameof(objectManagementService));
+        _assignmentTimeouts = assignmentTimeouts ?? throw new ArgumentNullException(nameof(assignmentTimeouts));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
@@ -436,6 +439,7 @@ public class Handler : IRequestHandler<Request, Response>
             JjAssignedTo = dispute.jj_assigned_to,
             VtcAssignedTo = dispute.vtc_assigned_to,
             VtcAssignedTs = dispute.vtc_assigned_dtm,
+            VtcAssignmentReleaseTs = AssignmentTimeouts.GetReleaseTs(dispute.vtc_assigned_dtm, _assignmentTimeouts.JJDisputeMinutes, timeZone),
             AppearanceCourthouseId = dispute.appr_ctrm_agen_id,
             AppearanceCourthouseName = dispute.appr_ctrm_agen_nm,
             AppearanceRoomCode = dispute.appr_ctrm_room_cd,

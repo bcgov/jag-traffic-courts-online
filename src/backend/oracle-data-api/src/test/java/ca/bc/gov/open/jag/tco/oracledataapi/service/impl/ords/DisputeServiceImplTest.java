@@ -510,8 +510,9 @@ class DisputeServiceImplTest extends BaseTestSuite {
 		});
 	}
 
+	// Format in the JVM default zone, as DisputeRepositoryImpl does, so the stubs match whatever zone the build runs in.
 	private String dateToString(Date date, String format) {
-		return DateFormatUtils.formatUTC(date, format);
+		return DateFormatUtils.format(date, format);
 	}
 
 }

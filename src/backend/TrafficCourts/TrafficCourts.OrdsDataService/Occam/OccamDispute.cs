@@ -20,6 +20,7 @@ public class OccamDispute
     public string system_detect_ocr_issues_yn { get; set; }
     public string interpreter_required_yn { get; set; }
     public string user_assigned_to { get; set; }
+    public DateTime? user_assigned_dtm { get; set; }
     public DateTime? filing_dt { get; set; }
     public float? court_agen_id { get; set; }
     public string court_agen_nm { get; set; }
