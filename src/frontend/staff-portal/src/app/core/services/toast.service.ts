@@ -38,8 +38,8 @@ export class ToastService {
     config: MatSnackBarConfig = null
   ) {
     const defaultConfig: MatSnackBarConfig = {
-      ...config,
       duration: this.duration,
+      ...config,
       panelClass: ['toast-danger'],
     };
     this.openToast(message, action, defaultConfig);

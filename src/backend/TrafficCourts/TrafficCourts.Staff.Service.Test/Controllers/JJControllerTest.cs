@@ -30,12 +30,13 @@ public class JJControllerTest
         JJDispute dispute = new();
         string ticketNumber = "AJ201092461";
         bool checkVTC = false;
+        DateTime courtAppearanceModifiedTs = new(2026, 11, 27, 10, 15, 30);
         dispute.TicketNumber = ticketNumber;
         List<string> ticketNumbers = new();
         ticketNumbers.Add(ticketNumber);
         var jjDisputeService = new Mock<IJJDisputeService>();
         jjDisputeService
-            .Setup(_ => _.AcceptJJDisputeAsync(ticketNumber, It.IsAny<bool>(), It.IsAny<ClaimsPrincipal>(), timeZone, It.IsAny<CancellationToken>()));
+            .Setup(_ => _.AcceptJJDisputeAsync(ticketNumber, It.IsAny<bool>(), It.IsAny<ClaimsPrincipal>(), 5L, courtAppearanceModifiedTs, timeZone, It.IsAny<CancellationToken>()));
         var mockLogger = new Mock<ILogger<JJController>>();
         var printService = Mock.Of<IPrintDigitalCaseFileService>();
         var lockService = Mock.Of<IDisputeLockService>();
@@ -44,10 +45,63 @@ public class JJControllerTest
 
         
         // Act
-        IActionResult? result = await jjDisputeController.AcceptJJDisputeAsync(ticketNumber, checkVTC, timeZone.Id, CancellationToken.None);
+        IActionResult? result = await jjDisputeController.AcceptJJDisputeAsync(ticketNumber, checkVTC, 5L, courtAppearanceModifiedTs, timeZone.Id, CancellationToken.None);
 
         // Assert
         var okResult = Assert.IsType<OkResult>(result);
+        // TCVP-3607 the court appearance the user was looking at is passed through
+        jjDisputeService.Verify(_ => _.AcceptJJDisputeAsync(ticketNumber, checkVTC, It.IsAny<ClaimsPrincipal>(), 5L, courtAppearanceModifiedTs, timeZone, It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task TestAcceptJJDispute412Result()
+    {
+        // TCVP-3607 the court appearance changed after the dispute was opened: tell the user to refresh
+
+        // Arrange
+        string ticketNumber = "AJ201092461";
+        var jjDisputeService = new Mock<IJJDisputeService>();
+        jjDisputeService
+            .Setup(_ => _.AcceptJJDisputeAsync(ticketNumber, It.IsAny<bool>(), It.IsAny<ClaimsPrincipal>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), timeZone, It.IsAny<CancellationToken>()))
+            .Throws(new ApiException("msg", StatusCodes.Status412PreconditionFailed, "rsp", null!, null));
+        var mockLogger = new Mock<ILogger<JJController>>();
+        var printService = Mock.Of<IPrintDigitalCaseFileService>();
+        var lockService = Mock.Of<IDisputeLockService>();
+        var mediator = Mock.Of<IMediator>();
+        JJController jjDisputeController = new(mediator, jjDisputeService.Object, printService, lockService, mockLogger.Object);
+
+        // Act
+        IActionResult? result = await jjDisputeController.AcceptJJDisputeAsync(ticketNumber, false, 5L, DateTime.Now, timeZone.Id, CancellationToken.None);
+
+        // Assert: userMessage for the user, oracle-data-api's response as the developer detail
+        var objectResult = Assert.IsType<ObjectResult>(result);
+        Assert.Equal(StatusCodes.Status412PreconditionFailed, objectResult.StatusCode);
+        var problemDetails = Assert.IsType<ProblemDetails>(objectResult.Value);
+        Assert.Equal(StatusCodes.Status412PreconditionFailed, problemDetails.Status);
+        Assert.Equal("rsp", problemDetails.Detail);
+        Assert.Equal("This dispute has been updated since you opened it. Go back to the listing page, re-open the dispute, and try your action again.", problemDetails.Extensions["userMessage"]);
+    }
+
+    [Fact]
+    public async Task TestAcceptJJDispute412ResultWithoutResponseBody()
+    {
+        // TCVP-3607 the generated client doesn't keep the 412 body: detail is its message without the empty "Status/Response" tail
+
+        // Arrange
+        string ticketNumber = "AJ201092461";
+        var jjDisputeService = new Mock<IJJDisputeService>();
+        jjDisputeService
+            .Setup(_ => _.AcceptJJDisputeAsync(ticketNumber, It.IsAny<bool>(), It.IsAny<ClaimsPrincipal>(), It.IsAny<long?>(), It.IsAny<DateTime?>(), timeZone, It.IsAny<CancellationToken>()))
+            .Throws(new ApiException("The court appearance was changed or removed after it was loaded.", StatusCodes.Status412PreconditionFailed, "", null!, null));
+        JJController jjDisputeController = new(Mock.Of<IMediator>(), jjDisputeService.Object, Mock.Of<IPrintDigitalCaseFileService>(), Mock.Of<IDisputeLockService>(), new Mock<ILogger<JJController>>().Object);
+
+        // Act
+        IActionResult? result = await jjDisputeController.AcceptJJDisputeAsync(ticketNumber, false, 5L, DateTime.Now, timeZone.Id, CancellationToken.None);
+
+        // Assert
+        var objectResult = Assert.IsType<ObjectResult>(result);
+        var problemDetails = Assert.IsType<ProblemDetails>(objectResult.Value);
+        Assert.Equal("The court appearance was changed or removed after it was loaded.", problemDetails.Detail);
     }
 
     [Fact]

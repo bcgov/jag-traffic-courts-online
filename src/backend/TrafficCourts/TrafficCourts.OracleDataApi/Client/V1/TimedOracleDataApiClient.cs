@@ -17,13 +17,13 @@ internal class TimedOracleDataApiClient : IOracleDataApiClient
         _metrics = metrics ?? throw new ArgumentNullException(nameof(metrics));
     }
 
-    public async global::System.Threading.Tasks.Task<TrafficCourts.OracleDataApi.Client.V1.JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId)
+    public async global::System.Threading.Tasks.Task<TrafficCourts.OracleDataApi.Client.V1.JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, long? courtAppearanceId, System.DateTime? courtAppearanceModifiedTs)
     {
         using var operation = _metrics.BeginOperation();
 
         try
         {
-            var result = await _inner.AcceptJJDisputeAsync(ticketNumber, checkVTCAssigned, partId).ConfigureAwait(false);
+            var result = await _inner.AcceptJJDisputeAsync(ticketNumber, checkVTCAssigned, partId, courtAppearanceId, courtAppearanceModifiedTs).ConfigureAwait(false);
             return result;
         }
         catch (global::System.Exception exception)
@@ -33,13 +33,13 @@ internal class TimedOracleDataApiClient : IOracleDataApiClient
         }
     }
 
-    public async global::System.Threading.Tasks.Task<TrafficCourts.OracleDataApi.Client.V1.JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, System.Threading.CancellationToken cancellationToken)
+    public async global::System.Threading.Tasks.Task<TrafficCourts.OracleDataApi.Client.V1.JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, long? courtAppearanceId, System.DateTime? courtAppearanceModifiedTs, System.Threading.CancellationToken cancellationToken)
     {
         using var operation = _metrics.BeginOperation();
 
         try
         {
-            var result = await _inner.AcceptJJDisputeAsync(ticketNumber, checkVTCAssigned, partId, cancellationToken).ConfigureAwait(false);
+            var result = await _inner.AcceptJJDisputeAsync(ticketNumber, checkVTCAssigned, partId, courtAppearanceId, courtAppearanceModifiedTs, cancellationToken).ConfigureAwait(false);
             return result;
         }
         catch (global::System.Exception exception)

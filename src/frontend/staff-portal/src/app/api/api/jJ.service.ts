@@ -538,14 +538,16 @@ export class JJService {
      * Updates the status of a particular JJDispute record to ACCEPTED.
      * @param ticketNumber Ticket number for a specific JJ Dispute record.
      * @param checkVTC boolean to indicate need to check VTC assigned.
+     * @param courtAppearanceId TCVP-3607 The court appearance shown to the user. Required when the dispute has court appearances.
+     * @param courtAppearanceModifiedTs TCVP-3607 The modifiedTs of that court appearance, as it was loaded.
      * @param xTimezone 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC?: boolean, xTimezone?: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'text/plain' | 'application/json' | 'text/json', context?: HttpContext}): Observable<any>;
-    public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC?: boolean, xTimezone?: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'text/plain' | 'application/json' | 'text/json', context?: HttpContext}): Observable<HttpResponse<any>>;
-    public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC?: boolean, xTimezone?: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'text/plain' | 'application/json' | 'text/json', context?: HttpContext}): Observable<HttpEvent<any>>;
-    public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC?: boolean, xTimezone?: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'text/plain' | 'application/json' | 'text/json', context?: HttpContext}): Observable<any> {
+    public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC?: boolean, courtAppearanceId?: number, courtAppearanceModifiedTs?: string, xTimezone?: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'text/plain' | 'application/json' | 'text/json', context?: HttpContext}): Observable<any>;
+    public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC?: boolean, courtAppearanceId?: number, courtAppearanceModifiedTs?: string, xTimezone?: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'text/plain' | 'application/json' | 'text/json', context?: HttpContext}): Observable<HttpResponse<any>>;
+    public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC?: boolean, courtAppearanceId?: number, courtAppearanceModifiedTs?: string, xTimezone?: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'text/plain' | 'application/json' | 'text/json', context?: HttpContext}): Observable<HttpEvent<any>>;
+    public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC?: boolean, courtAppearanceId?: number, courtAppearanceModifiedTs?: string, xTimezone?: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'text/plain' | 'application/json' | 'text/json', context?: HttpContext}): Observable<any> {
         if (ticketNumber === null || ticketNumber === undefined) {
             throw new Error('Required parameter ticketNumber was null or undefined when calling apiJjTicketNumberAcceptPut.');
         }
@@ -554,6 +556,14 @@ export class JJService {
         if (checkVTC !== undefined && checkVTC !== null) {
           localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
             <any>checkVTC, 'checkVTC');
+        }
+        if (courtAppearanceId !== undefined && courtAppearanceId !== null) {
+          localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+            <any>courtAppearanceId, 'courtAppearanceId');
+        }
+        if (courtAppearanceModifiedTs !== undefined && courtAppearanceModifiedTs !== null) {
+          localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+            <any>courtAppearanceModifiedTs, 'courtAppearanceModifiedTs');
         }
 
         let localVarHeaders = this.defaultHeaders;

@@ -191,8 +191,13 @@ export class JJDisputeService {
       );
   }
 
-  public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC: boolean): Observable<any> {
-    return this.jjApiService.apiJjTicketNumberAcceptPut(ticketNumber, checkVTC)
+  /**
+   * Accepts a dispute.
+   * TCVP-3607 courtAppearance is the court appearance shown to the user. Its id and modifiedTs are sent so the server
+   * updates exactly that appearance in JUSTIN, and rejects the accept if it changed after it was loaded.
+   */
+  public apiJjTicketNumberAcceptPut(ticketNumber: string, checkVTC: boolean, courtAppearance?: JJDisputeCourtAppearanceRoP): Observable<any> {
+    return this.jjApiService.apiJjTicketNumberAcceptPut(ticketNumber, checkVTC, courtAppearance?.id ?? undefined, courtAppearance?.modifiedTs ?? undefined)
       .pipe(
         map((response: any) => {
           this.logger.info('jj-DisputeService::apiJjTicketNumberAcceptPut', response)
@@ -200,9 +205,16 @@ export class JJDisputeService {
           return response;
         }),
         catchError((error: any) => {
-          var errorMsg = error?.error?.detail != null ? error.error.detail : this.configService.dispute_error;
-          this.toastService.openErrorToast(errorMsg);
-          this.toastService.openErrorToast(this.configService.dispute_error);
+          const userMessage = error?.error?.userMessage;
+          if (userMessage) {
+            // TCVP-3607 (interim for TCVP-3608): show the API's user message alone; the developer detail goes to the console
+            this.toastService.openErrorToast(userMessage, 'Close', { duration: 15000 });
+            this.logger.error('jj-DisputeService::apiJjTicketNumberAcceptPut detail: ', error?.error?.detail);
+          } else {
+            const errorMsg = error?.error?.detail != null ? error.error.detail : this.configService.dispute_error;
+            this.toastService.openErrorToast(errorMsg);
+            this.toastService.openErrorToast(this.configService.dispute_error);
+          }
           this.logger.error(
             'jj-DisputeService::apiJjTicketNumberAcceptPut error has occurred: ',
             error

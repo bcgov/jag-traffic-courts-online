@@ -4818,6 +4818,24 @@
             }
           },
           {
+            "name": "courtAppearanceId",
+            "in": "query",
+            "description": "TCVP-3607 The court appearance shown to the user. Required when the dispute has court appearances.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "courtAppearanceModifiedTs",
+            "in": "query",
+            "description": "TCVP-3607 The modifiedTs of that court appearance, as it was loaded.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
             "name": "X-Timezone",
             "in": "header",
             "description": "",
@@ -4932,6 +4950,26 @@
           },
           "409": {
             "description": "The JJDispute has already been assigned to a different user. JJDispute cannot be modified until assigned time expires.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "The court appearance was changed or removed since the dispute was opened. Refresh and try again.",
             "content": {
               "text/plain": {
                 "schema": {
@@ -8320,6 +8358,11 @@
             "maxLength": 4000,
             "minLength": 0,
             "type": "string",
+            "nullable": true
+          },
+          "modifiedTs": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true
           },
           "amendments": {

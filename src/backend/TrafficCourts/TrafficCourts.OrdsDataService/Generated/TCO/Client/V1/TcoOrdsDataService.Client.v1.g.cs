@@ -1997,7 +1997,8 @@ namespace TrafficCourts.OrdsDataService.Generated.TCO.Client.V1
         public string DecisionMadeBy { get; set; }
 
         [Newtonsoft.Json.JsonProperty("decisionMadeDt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        public string DecisionMadeDt { get; set; }
+        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        public System.DateTimeOffset DecisionMadeDt { get; set; }
 
         [Newtonsoft.Json.JsonProperty("dismissedForWantProsecYn", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string DismissedForWantProsecYn { get; set; }
@@ -2073,6 +2074,9 @@ namespace TrafficCourts.OrdsDataService.Generated.TCO.Client.V1
         [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset RevisedDueDt { get; set; }
 
+        [Newtonsoft.Json.JsonProperty("rsltAppearanceResultCd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string RsltAppearanceResultCd { get; set; }
+
         [Newtonsoft.Json.JsonProperty("statuteId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string StatuteId { get; set; }
 
@@ -2137,10 +2141,13 @@ namespace TrafficCourts.OrdsDataService.Generated.TCO.Client.V1
         public System.DateTimeOffset DisputantNotPresentDtm { get; set; }
 
         [Newtonsoft.Json.JsonProperty("durationHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        public object DurationHours { get; set; }
+        public int DurationHours { get; set; }
 
         [Newtonsoft.Json.JsonProperty("durationMinutes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        public object DurationMinutes { get; set; }
+        public int DurationMinutes { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("amendments", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public Amendments Amendments { get; set; }
 
         [Newtonsoft.Json.JsonProperty("judgeOrJjNameTxt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string JudgeOrJjNameTxt { get; set; }
@@ -2153,6 +2160,9 @@ namespace TrafficCourts.OrdsDataService.Generated.TCO.Client.V1
 
         [Newtonsoft.Json.JsonProperty("seizedYn", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string SeizedYn { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("updDtm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public System.DateTimeOffset UpdDtm { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
@@ -2422,6 +2432,45 @@ namespace TrafficCourts.OrdsDataService.Generated.TCO.Client.V1
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
             set { _additionalProperties = value; }
         }
+
+    }
+
+    [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.4.0.0 (NJsonSchema v11.3.2.0 (Newtonsoft.Json v13.0.0.0))")]
+    public partial class Amendments : AuditBase
+    {
+        [Newtonsoft.Json.JsonProperty("appearanceAmendmentId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string AppearanceAmendmentId { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("disputantSurnameNm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string DisputantSurnameNm { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("disputantGivenNamesNm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string DisputantGivenNamesNm { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("violationDateDtm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        public System.DateTimeOffset ViolationDateDtm { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("otherNotesTxt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string OtherNotesTxt { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("count1ActSectDescTxt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string Count1ActSectDescTxt { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("count1OtherTxt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string Count1OtherTxt { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("count2ActSectDescTxt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string Count2ActSectDescTxt { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("count2OtherTxt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string Count2OtherTxt { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("count3ActSectDescTxt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string Count3ActSectDescTxt { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("count3OtherTxt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string Count3OtherTxt { get; set; }
 
     }
 

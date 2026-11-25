@@ -426,7 +426,7 @@ public partial class JJDisputeService : IJJDisputeService
 
     }
 
-    public async Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTC, ClaimsPrincipal user, TimeZoneInfo timeZone, CancellationToken cancellationToken)
+    public async Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTC, ClaimsPrincipal user, long? courtAppearanceId, DateTime? courtAppearanceModifiedTs, TimeZoneInfo timeZone, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(timeZone);
 
@@ -435,7 +435,7 @@ public partial class JJDisputeService : IJJDisputeService
         //string partId = await GetDisputeAssignToPartIdAsync(ticketNumber, cancellationToken);
         string partId = await GetDisputeDecisionMadeByPartIdAsync(ticketNumber, cancellationToken);
 
-        JJDispute dispute = await _oracleDataApi.AcceptJJDisputeAsync(ticketNumber, checkVTC, partId, cancellationToken);
+        JJDispute dispute = await _oracleDataApi.AcceptJJDisputeAsync(ticketNumber, checkVTC, partId, courtAppearanceId, courtAppearanceModifiedTs, cancellationToken);
         dispute.UtcToLocalTime(timeZone);
 
         SaveFileHistoryRecord fileHistoryRecord = Mapper.ToFileHistoryWithTicketNumber(

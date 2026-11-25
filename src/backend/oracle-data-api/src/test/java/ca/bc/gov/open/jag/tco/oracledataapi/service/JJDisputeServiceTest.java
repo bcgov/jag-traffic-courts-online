@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import ca.bc.gov.open.jag.tco.oracledataapi.BaseTestSuite;
 import ca.bc.gov.open.jag.tco.oracledataapi.error.NotAllowedException;
+import ca.bc.gov.open.jag.tco.oracledataapi.error.StaleDataException;
 import ca.bc.gov.open.jag.tco.oracledataapi.model.JJDispute;
 import ca.bc.gov.open.jag.tco.oracledataapi.model.JJDisputeCourtAppearanceRoP;
 import ca.bc.gov.open.jag.tco.oracledataapi.model.JJDisputeStatus;
@@ -90,6 +91,100 @@ class JJDisputeServiceTest extends BaseTestSuite {
 		assertThrows(NotAllowedException.class, () -> {
 			jjDisputeService.setStatus(jjDisputeToUpdate.getTicketNumber(), JJDisputeStatus.REVIEW, this.getPrincipal(), null, null, true);
 		});
+	}
+
+	/**
+	 * TCVP-3607: on recall, with several court appearances, the latest one is used. The recall rule only allows
+	 * re-opening when the appearance used is dated today, so this fails if an older appearance is picked.
+	 */
+	@ParameterizedTest
+	@EnumSource(value = JJDisputeStatus.class, names = { "ACCEPTED", "CONFIRMED", "CONCLUDED" })
+	void testSetStatusToREVIEW_200_usesLatestCourtAppearance(JJDisputeStatus jjDisputeStatus) {
+		JJDisputeCourtAppearanceRoP older = new JJDisputeCourtAppearanceRoP();
+		older.setAppearanceTs(DateUtils.addDays(new Date(), -30));
+		JJDisputeCourtAppearanceRoP latest = new JJDisputeCourtAppearanceRoP();
+		latest.setAppearanceTs(new Date());
+		JJDispute jjDisputeToUpdate = saveDisputeWithCourtAppearances(jjDisputeStatus, List.of(older, latest));
+		JJDispute disputeInReview = jjDisputeService.setStatus(jjDisputeToUpdate.getTicketNumber(), JJDisputeStatus.REVIEW, this.getPrincipal(), null, null, true);
+		assertEquals(JJDisputeStatus.REVIEW, disputeInReview.getStatus());
+	}
+
+	/** TCVP-3607: an older appearance dated today doesn't count when a later appearance exists. */
+	@ParameterizedTest
+	@EnumSource(value = JJDisputeStatus.class, names = { "ACCEPTED", "CONFIRMED", "CONCLUDED" })
+	void testSetStatusToREVIEW_405_latestCourtAppearanceNotToday(JJDisputeStatus jjDisputeStatus) {
+		JJDisputeCourtAppearanceRoP latest = new JJDisputeCourtAppearanceRoP();
+		latest.setAppearanceTs(DateUtils.addDays(new Date(), 30));
+		JJDisputeCourtAppearanceRoP today = new JJDisputeCourtAppearanceRoP();
+		today.setAppearanceTs(new Date());
+		JJDispute jjDisputeToUpdate = saveDisputeWithCourtAppearances(jjDisputeStatus, List.of(latest, today));
+		assertThrows(NotAllowedException.class, () -> {
+			jjDisputeService.setStatus(jjDisputeToUpdate.getTicketNumber(), JJDisputeStatus.REVIEW, this.getPrincipal(), null, null, true);
+		});
+	}
+
+	/** TCVP-3607: accept uses the court appearance the user was looking at, even when it isn't the latest. */
+	@Test
+	void testAccept_200_usesGivenCourtAppearance() {
+		Date modifiedTs = DateUtils.truncate(new Date(), java.util.Calendar.SECOND);
+		JJDisputeCourtAppearanceRoP older = new JJDisputeCourtAppearanceRoP();
+		older.setAppearanceTs(DateUtils.addDays(new Date(), -30));
+		older.setModifiedTs(modifiedTs);
+		JJDisputeCourtAppearanceRoP latest = new JJDisputeCourtAppearanceRoP();
+		latest.setAppearanceTs(new Date());
+		latest.setModifiedTs(modifiedTs);
+		JJDispute jjDisputeToUpdate = saveDisputeWithCourtAppearances(JJDisputeStatus.CONFIRMED, List.of(older, latest));
+		Long olderId = older.getId();
+
+		JJDispute accepted = jjDisputeService.accept(jjDisputeToUpdate.getTicketNumber(), this.getPrincipal(), "170225.0877", olderId, modifiedTs);
+		assertEquals(JJDisputeStatus.ACCEPTED, accepted.getStatus());
+	}
+
+	/** TCVP-3607: a dispute with no court appearances can be accepted without a court appearance ID. */
+	@Test
+	void testAccept_200_noCourtAppearances() {
+		JJDispute jjDisputeToUpdate = saveDispute(JJDisputeStatus.CONFIRMED);
+		JJDispute accepted = jjDisputeService.accept(jjDisputeToUpdate.getTicketNumber(), this.getPrincipal(), "170225.0877", null, null);
+		assertEquals(JJDisputeStatus.ACCEPTED, accepted.getStatus());
+	}
+
+	/** TCVP-3607: a dispute with court appearances can't be accepted without saying which one. */
+	@Test
+	void testAccept_400_noCourtAppearanceId() {
+		JJDisputeCourtAppearanceRoP courtAppearance = new JJDisputeCourtAppearanceRoP();
+		courtAppearance.setAppearanceTs(new Date());
+		JJDispute jjDisputeToUpdate = saveDisputeWithCourtAppearances(JJDisputeStatus.CONFIRMED, List.of(courtAppearance));
+		assertThrows(IllegalArgumentException.class, () -> {
+			jjDisputeService.accept(jjDisputeToUpdate.getTicketNumber(), this.getPrincipal(), "170225.0877", null, null);
+		});
+		assertEquals(JJDisputeStatus.CONFIRMED, jjDisputeService.getJJDisputeByTicketNumber(jjDisputeToUpdate.getTicketNumber()).getStatus());
+	}
+
+	/** TCVP-3607: a court appearance that isn't on the dispute (removed, or from another dispute) is rejected. */
+	@Test
+	void testAccept_412_unknownCourtAppearance() {
+		JJDisputeCourtAppearanceRoP courtAppearance = new JJDisputeCourtAppearanceRoP();
+		courtAppearance.setAppearanceTs(new Date());
+		JJDispute jjDisputeToUpdate = saveDisputeWithCourtAppearances(JJDisputeStatus.CONFIRMED, List.of(courtAppearance));
+		assertThrows(StaleDataException.class, () -> {
+			jjDisputeService.accept(jjDisputeToUpdate.getTicketNumber(), this.getPrincipal(), "170225.0877", 999L, null);
+		});
+		assertEquals(JJDisputeStatus.CONFIRMED, jjDisputeService.getJJDisputeByTicketNumber(jjDisputeToUpdate.getTicketNumber()).getStatus());
+	}
+
+	/** TCVP-3607: a court appearance that changed after it was loaded is rejected. */
+	@Test
+	void testAccept_412_courtAppearanceChanged() {
+		Date loadedTs = DateUtils.truncate(DateUtils.addMinutes(new Date(), -5), java.util.Calendar.SECOND);
+		JJDisputeCourtAppearanceRoP courtAppearance = new JJDisputeCourtAppearanceRoP();
+		courtAppearance.setAppearanceTs(new Date());
+		courtAppearance.setModifiedTs(DateUtils.addMinutes(loadedTs, 2));
+		JJDispute jjDisputeToUpdate = saveDisputeWithCourtAppearances(JJDisputeStatus.CONFIRMED, List.of(courtAppearance));
+		Long courtAppearanceId = courtAppearance.getId();
+		assertThrows(StaleDataException.class, () -> {
+			jjDisputeService.accept(jjDisputeToUpdate.getTicketNumber(), this.getPrincipal(), "170225.0877", courtAppearanceId, loadedTs);
+		});
+		assertEquals(JJDisputeStatus.CONFIRMED, jjDisputeService.getJJDisputeByTicketNumber(jjDisputeToUpdate.getTicketNumber()).getStatus());
 	}
 
 	@ParameterizedTest
@@ -222,7 +317,7 @@ class JJDisputeServiceTest extends BaseTestSuite {
 		// Do not provide a staff part ID for the update
 		this.setPrincipal("System", false);
 		assertThrows(NotAllowedException.class, () -> {
-			jjDisputeService.setStatus(jjDisputeToUpdate.getTicketNumber(), jjDisputeStatus, this.getPrincipal(), null, "170225.0877", false);
+			jjDisputeService.accept(jjDisputeToUpdate.getTicketNumber(), this.getPrincipal(), "170225.0877", courtAppearance.getId(), courtAppearance.getModifiedTs());
 		});
 	}
 	
@@ -281,6 +376,24 @@ class JJDisputeServiceTest extends BaseTestSuite {
 		courtAppearance.setId(5L);
 		courtAppearance.setJjDispute(jjDispute);
 		courtAppearanceList.add(courtAppearance);
+		jjDispute.setJjDisputeCourtAppearanceRoPs(courtAppearanceList);
+
+		return jjDisputeRepository.saveAndFlush(jjDispute);
+	}
+
+	private JJDispute saveDisputeWithCourtAppearances(JJDisputeStatus jjDisputeStatus, List<JJDisputeCourtAppearanceRoP> courtAppearances) {
+		JJDispute jjDispute = RandomUtil.createJJDispute();
+		jjDispute.setStatus(jjDisputeStatus);
+
+		List<JJDisputeCourtAppearanceRoP> courtAppearanceList = new ArrayList<JJDisputeCourtAppearanceRoP>();
+		// justinAppearanceId is the entity's @Id, so each appearance needs its own
+		long id = 5L;
+		for (JJDisputeCourtAppearanceRoP courtAppearance : courtAppearances) {
+			courtAppearance.setJustinAppearanceId((59300 + id) + ".0734");
+			courtAppearance.setId(id++);
+			courtAppearance.setJjDispute(jjDispute);
+			courtAppearanceList.add(courtAppearance);
+		}
 		jjDispute.setJjDisputeCourtAppearanceRoPs(courtAppearanceList);
 
 		return jjDisputeRepository.saveAndFlush(jjDispute);

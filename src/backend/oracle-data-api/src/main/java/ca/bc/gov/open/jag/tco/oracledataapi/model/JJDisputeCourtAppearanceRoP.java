@@ -150,6 +150,16 @@ public class JJDisputeCourtAppearanceRoP {
 	@Schema(nullable = true, maxLength = 4000)
 	private String comments;
 
+	/**
+	 * When this court appearance was last updated (TCO_COURT_APPEARANCES.UPD_DTM). Staff Accept sends it back
+	 * so a court appearance that changed after the screen loaded is rejected (TCVP-3607).
+	 */
+	@Column
+	@Schema(nullable = true, accessMode = Schema.AccessMode.READ_ONLY)
+	@JsonSerialize(using = DateTimeSerializer.class)
+	@JsonDeserialize(using = DateTimeDeserializer.class)
+	private Date modifiedTs;
+
 	@JsonManagedReference(value = "jj_dispute_court_appearance_amendments_reference")
 	@OneToOne(targetEntity = JJDisputeCourtAppearanceAmendments.class, cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true, optional = true)
 	@JoinColumn(name = "jjcourt_appearance_id")

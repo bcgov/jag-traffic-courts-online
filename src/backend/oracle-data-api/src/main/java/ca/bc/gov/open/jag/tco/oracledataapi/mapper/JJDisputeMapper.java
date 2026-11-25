@@ -301,6 +301,7 @@ public abstract class JJDisputeMapper extends BaseMapper {
 	@Mapping(source = "justinAppearanceId", target = "justinAppearanceId")
 	@Mapping(source = "recordingClerkNameTxt", target = "clerkRecord")
 	@Mapping(source = "seizedYn", target = "jjSeized")
+	@Mapping(source = "updDtm", target = "modifiedTs")
 	@Mapping(source = "amendments", target = "amendments")
 	public abstract JJDisputeCourtAppearanceRoP convert(
 			ca.bc.gov.open.jag.tco.oracledataapi.ords.tco.api.model.JJCourtAppearance jjCourtAppearance);
@@ -322,6 +323,7 @@ public abstract class JJDisputeMapper extends BaseMapper {
 	@Mapping(source = "justinAppearanceId", target = "justinAppearanceId")
 	@Mapping(source = "clerkRecord", target = "recordingClerkNameTxt")
 	@Mapping(source = "jjSeized", target = "seizedYn")
+	@Mapping(target = "updDtm", ignore = true) // set by the database
 	@Mapping(source = "amendments", target = "amendments")
 	public abstract ca.bc.gov.open.jag.tco.oracledataapi.ords.tco.api.model.JJCourtAppearance convert(
 			JJDisputeCourtAppearanceRoP jjCourtAppearance);

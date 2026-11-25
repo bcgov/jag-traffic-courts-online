@@ -5,7 +5,7 @@ namespace TrafficCourts.Interfaces;
 public interface IOracleDataApiService
 {
     #region IOracleDataApiClient methods
-    Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, CancellationToken cancellationToken);
+    Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, long? courtAppearanceId, DateTime? courtAppearanceModifiedTs, CancellationToken cancellationToken);
     Task AssignJJDisputesToJJAsync(IEnumerable<string> ticketNumbers, string? jjUsername, CancellationToken cancellationToken);
     Task<Dispute> CancelDisputeAsync(long id, string body, CancellationToken cancellationToken);
     Task<JJDispute> CancelJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, CancellationToken cancellationToken);

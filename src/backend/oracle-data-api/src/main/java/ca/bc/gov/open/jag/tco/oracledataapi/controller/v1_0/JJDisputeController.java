@@ -1,6 +1,7 @@
 package ca.bc.gov.open.jag.tco.oracledataapi.controller.v1_0;
 
 import java.security.Principal;
+import java.util.Date;
 import java.util.List;
 
 import javax.validation.constraints.Pattern;
@@ -10,6 +11,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -291,21 +293,27 @@ public class JJDisputeController {
 	 * @param ticketNumber, unique key of the saved {@link JJDispute} to update
 	 * @param checkVTCAssigned, boolean (optional) check assignment to VTC
 	 * @param principal, the logged-in user
+	 * @param courtAppearanceId, the court appearance the user was looking at (required when the dispute has court appearances)
+	 * @param courtAppearanceModifiedTs, that court appearance's modifiedTs as loaded, to detect changes since then
 	 * @return {@link JJDispute}
 	 */
 	@Operation(summary = "Updates the status of a particular JJDispute record to ACCEPTED.")
 	@ApiResponses({
 		@ApiResponse(responseCode = "200", description = "Ok. Updated JJDispute record returned."),
-		@ApiResponse(responseCode = "400", description = "Bad Request."),
+		@ApiResponse(responseCode = "400", description = "Bad Request. A court appearance ID is required when the dispute has court appearances."),
 		@ApiResponse(responseCode = "404", description = "JJDispute record not found. Update failed."),
 		@ApiResponse(responseCode = "405", description = "A JJDispute status can only be set to ACCEPTED iff status is CONFIRMED. Update failed."),
+		@ApiResponse(responseCode = "409", description = "The JJDispute is assigned to a different VTC user. Update failed."),
+		@ApiResponse(responseCode = "412", description = "The court appearance was changed or removed after it was loaded. Refresh and try again."),
 		@ApiResponse(responseCode = "500", description = "Internal server error occured.")
 	})
 	@PutMapping("/dispute/{ticketNumber}/accept")
 	public ResponseEntity<JJDispute> acceptJJDispute(@PathVariable String ticketNumber,
 			boolean checkVTCAssigned,
 			Principal principal,
-			@RequestParam(required = false) @Parameter(description = "Adjudicator's participant ID") String partId) {
+			@RequestParam(required = false) @Parameter(description = "Adjudicator's participant ID") String partId,
+			@RequestParam(required = false) @Parameter(description = "TCVP-3607 ID of the court appearance shown to the user. Required when the dispute has court appearances.") Long courtAppearanceId,
+			@RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss") @Parameter(description = "TCVP-3607 The court appearance's modifiedTs as it was loaded (yyyy-MM-ddTHH:mm:ss).") Date courtAppearanceModifiedTs) {
 
 		logger.debug("PUT /jj/dispute/{}/accept called", StructuredArguments.value("ticketNumber", ticketNumber));
 
@@ -313,7 +321,7 @@ public class JJDisputeController {
 			return new ResponseEntity<>(null, HttpStatus.CONFLICT);
 		}
 
-		return new ResponseEntity<JJDispute>(jjDisputeService.setStatus(ticketNumber, JJDisputeStatus.ACCEPTED, principal, null, partId, false), HttpStatus.OK);
+		return new ResponseEntity<JJDispute>(jjDisputeService.accept(ticketNumber, principal, partId, courtAppearanceId, courtAppearanceModifiedTs), HttpStatus.OK);
 	}
 
 	/**

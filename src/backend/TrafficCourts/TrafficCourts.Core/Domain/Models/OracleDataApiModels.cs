@@ -366,6 +366,9 @@ namespace TrafficCourts.Domain.Models
         [System.ComponentModel.DataAnnotations.StringLength(4000)]
         public string Comments { get; set; }
 
+        [Newtonsoft.Json.JsonProperty("modifiedTs", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public System.DateTime? ModifiedTs { get; set; }
+
         [Newtonsoft.Json.JsonProperty("amendments", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public JJDisputeCourtAppearanceAmendments Amendments { get; set; }
 

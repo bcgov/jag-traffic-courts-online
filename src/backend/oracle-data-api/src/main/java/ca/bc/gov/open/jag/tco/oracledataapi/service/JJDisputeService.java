@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -22,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ca.bc.gov.open.jag.tco.oracledataapi.error.NotAllowedException;
+import ca.bc.gov.open.jag.tco.oracledataapi.error.StaleDataException;
 import ca.bc.gov.open.jag.tco.oracledataapi.model.ContactType;
 import ca.bc.gov.open.jag.tco.oracledataapi.model.CustomUserDetails;
 import ca.bc.gov.open.jag.tco.oracledataapi.model.Dispute;
@@ -310,6 +312,28 @@ public class JJDisputeService {
 	 */
 	public JJDispute setStatus(String ticketNumber, JJDisputeStatus jjDisputeStatus, Principal principal, String remark,
 			String adjudicatorPartId, boolean recalled) {
+		return setStatus(ticketNumber, jjDisputeStatus, principal, remark, adjudicatorPartId, recalled, null, null);
+	}
+
+	/**
+	 * Sets the status of a specific {@link JJDispute} to ACCEPTED, sending the court appearance the user was looking at
+	 * to JUSTIN.
+	 *
+	 * @param ticketNumber
+	 * @param principal
+	 * @param adjudicatorPartId the participant ID of the JJ who made the decision
+	 * @param courtAppearanceId TCVP-3607 the court appearance shown to the user. Required when the dispute has court appearances.
+	 * @param courtAppearanceModifiedTs TCVP-3607 that court appearance's modifiedTs as it was loaded
+	 * @return the saved JJDispute
+	 */
+	public JJDispute accept(String ticketNumber, Principal principal, String adjudicatorPartId, Long courtAppearanceId,
+			Date courtAppearanceModifiedTs) {
+		return setStatus(ticketNumber, JJDisputeStatus.ACCEPTED, principal, null, adjudicatorPartId, false, courtAppearanceId,
+				courtAppearanceModifiedTs);
+	}
+
+	private JJDispute setStatus(String ticketNumber, JJDisputeStatus jjDisputeStatus, Principal principal, String remark,
+			String adjudicatorPartId, boolean recalled, Long courtAppearanceId, Date courtAppearanceModifiedTs) {
 		if (jjDisputeStatus == null) {
 			logger.error("Attempting to set JJDispute status to null - bad method call.");
 			throw new NotAllowedException("Cannot set JJDispute status to null");
@@ -390,8 +414,11 @@ public class JJDisputeService {
 		}
 
 		// Calculate duplicate data for denormalization
-		JJDisputeCourtAppearanceRoP courtAppearance = findCourtAppearanceByJJDispute(jjDisputeToUpdate, adjudicatorPartId, jjDisputeStatus);
-		Long courtAppearanceId = courtAppearance != null && courtAppearance.getId() != null ? courtAppearance.getId() : null;
+		// TCVP-3607 On accept, use the court appearance the user was looking at, rather than selecting one here.
+		JJDisputeCourtAppearanceRoP courtAppearance = JJDisputeStatus.ACCEPTED.equals(jjDisputeStatus)
+				? findAcceptedCourtAppearance(jjDisputeToUpdate, adjudicatorPartId, courtAppearanceId, courtAppearanceModifiedTs)
+				: findCourtAppearanceByJJDispute(jjDisputeToUpdate, adjudicatorPartId, jjDisputeStatus);
+		Long selectedCourtAppearanceId = courtAppearance != null && courtAppearance.getId() != null ? courtAppearance.getId() : null;
 		YesNo seizedYn = courtAppearance != null ? courtAppearance.getJjSeized() : null;
 		JJDisputeCourtAppearanceAPP aattCd = courtAppearance != null ? courtAppearance.getAppCd() : null;
 		JJDisputeCourtAppearanceDATT dattCd = courtAppearance != null ? courtAppearance.getDattCd() : null;
@@ -417,7 +444,7 @@ public class JJDisputeService {
 			throw new NotAllowedException("Changing the status of a JJ Dispute record from %s to %s is not permitted.", jjDisputeToUpdate.getStatus(), jjDisputeStatus);
 		}	
 		
-		jjDisputeRepository.setStatus(jjDisputeToUpdate.getId(), jjDisputeStatus, principal.getName(), courtAppearanceId, seizedYn , adjudicatorPartId, aattCd, dattCd, staffPartId);
+		jjDisputeRepository.setStatus(jjDisputeToUpdate.getId(), jjDisputeStatus, principal.getName(), selectedCourtAppearanceId, seizedYn , adjudicatorPartId, aattCd, dattCd, staffPartId);
 
 		// Set remarks with user's full name if a remark note is provided along with the status update
 		if(!StringUtils.isBlank(remark)) {
@@ -434,27 +461,72 @@ public class JJDisputeService {
 	}
 
 	/**
-	 * Helper method to find a JJDisputeCourtAppearanceRoP for the given JJDispute (but only if there is a partId)
+	 * TCVP-3607 Finds the court appearance to send to JUSTIN on accept: the one the user was looking at.
+	 * The caller must say which court appearance that was, and it must be unchanged since it was loaded, otherwise
+	 * the accept is rejected so the user can refresh. This used to select the appearance here instead, and picked
+	 * the earliest one, so accepting an adjourned file updated the old JUSTIN appearance.
+	 *
+	 * @param jjDispute the dispute as it is now in the database
+	 * @param partId the adjudicator's participant ID. Without it, JUSTIN is not updated (TCVP-1968).
+	 * @param courtAppearanceId the court appearance shown to the user
+	 * @param courtAppearanceModifiedTs that court appearance's modifiedTs as it was loaded
+	 * @return the court appearance, or null if the dispute has none or there is no partId
+	 * @throws IllegalArgumentException if the dispute has court appearances but no courtAppearanceId was given
+	 * @throws StaleDataException if the court appearance is not on this dispute, or has changed since it was loaded
+	 */
+	private JJDisputeCourtAppearanceRoP findAcceptedCourtAppearance(JJDispute jjDispute, String partId, Long courtAppearanceId,
+			Date courtAppearanceModifiedTs) {
+		List<JJDisputeCourtAppearanceRoP> courtAppearances = CollectionUtils.isEmpty(jjDispute.getJjDisputeCourtAppearanceRoPs())
+				? List.of()
+				: jjDispute.getJjDisputeCourtAppearanceRoPs().stream().filter(p -> p.getId() != null).collect(Collectors.toList());
+
+		if (courtAppearances.isEmpty()) {
+			return null;
+		}
+
+		if (courtAppearanceId == null) {
+			throw new IllegalArgumentException("A court appearance must be given to accept this dispute. Close it, open it again from the list and try again.");
+		}
+
+		JJDisputeCourtAppearanceRoP courtAppearance = courtAppearances.stream()
+				.filter(p -> courtAppearanceId.equals(p.getId()))
+				.findFirst()
+				.orElseThrow(() -> {
+					logger.warn("Court appearance {} is not on JJ dispute {}.", StructuredArguments.value("courtAppearanceId", courtAppearanceId),
+							StructuredArguments.value("disputeID", jjDispute.getId()));
+					return new StaleDataException("The court appearance shown is no longer on this dispute. Close it, open it again from the list and try again.");
+				});
+
+		// Compare the instants: a java.sql.Timestamp never equals() a java.util.Date
+		Long currentTime = courtAppearance.getModifiedTs() == null ? null : courtAppearance.getModifiedTs().getTime();
+		Long loadedTime = courtAppearanceModifiedTs == null ? null : courtAppearanceModifiedTs.getTime();
+		if (!Objects.equals(currentTime, loadedTime)) {
+			logger.warn("Court appearance {} changed after it was loaded.", StructuredArguments.value("courtAppearanceId", courtAppearanceId));
+			throw new StaleDataException("The court appearance has changed since this dispute was opened. Close it, open it again from the list and try again.");
+		}
+
+		// TCVP-1968: Only update JUSTIN if partId is provided
+		return partId == null ? null : courtAppearance;
+	}
+
+	/**
+	 * Helper method to find a JJDisputeCourtAppearanceRoP for the given JJDispute when it is recalled (set to REVIEW).
+	 * Accept uses {@link #findAcceptedCourtAppearance} instead.
 	 * @param jjDispute
-	 * @param courtAppearanceId
 	 * @param partId
 	 * @return
 	 */
 	private JJDisputeCourtAppearanceRoP findCourtAppearanceByJJDispute(JJDispute jjDispute, String partId, JJDisputeStatus jjDisputeStatus) {
-		if (!CollectionUtils.isEmpty(jjDispute.getJjDisputeCourtAppearanceRoPs()) &&
-				(JJDisputeStatus.ACCEPTED.equals(jjDisputeStatus) || JJDisputeStatus.REVIEW.equals(jjDisputeStatus))) {
-			
-			// TCVP-1968: Return the latest record iff the status is ACCEPTED and partId is provided
-			if (JJDisputeStatus.ACCEPTED.equals(jjDisputeStatus) && partId == null) {
-				return null;
-			}
+		if (!CollectionUtils.isEmpty(jjDispute.getJjDisputeCourtAppearanceRoPs()) && JJDisputeStatus.REVIEW.equals(jjDisputeStatus)) {
 			// TCVP-2615 Allow returning latest record if the status is being set to REVIEW
+			// TCVP-3607 Sort newest first so the latest appearance is returned. This previously sorted oldest first.
+			// Appearances with no date sort last.
 			return jjDispute.getJjDisputeCourtAppearanceRoPs().stream()
 					.filter(p -> p.getId() != null)
 					.sorted(new Comparator<JJDisputeCourtAppearanceRoP>() {
 						@Override
 						public int compare(JJDisputeCourtAppearanceRoP o1, JJDisputeCourtAppearanceRoP o2) {
-							return ObjectUtils.compare(o1.getAppearanceTs(), o2.getAppearanceTs());
+							return ObjectUtils.compare(o2.getAppearanceTs(), o1.getAppearanceTs());
 						}
 					})
 					.findFirst()

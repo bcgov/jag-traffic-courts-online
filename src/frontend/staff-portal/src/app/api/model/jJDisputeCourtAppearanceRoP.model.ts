@@ -30,6 +30,7 @@ export interface JJDisputeCourtAppearanceRoP {
     jjSeized?: JJDisputeCourtAppearanceRoPJjSeized;
     adjudicator?: string | null;
     comments?: string | null;
+    modifiedTs?: string | null;
     amendments?: JJDisputeCourtAppearanceAmendments;
     additionalProperties?: { [key: string]: any | null; } | null;
 }

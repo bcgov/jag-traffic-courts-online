@@ -53,7 +53,7 @@ public class OracleDataApiServiceTest
         // create oracle object that should be returned from the client
         var oracle = _fixture.Create<Oracle.JJDispute>();
 
-        _client.AcceptJJDisputeAsync(Arg.Any<string>(), Arg.Any<bool>(), Arg.Any<string>(), Arg.Any<CancellationToken>())
+        _client.AcceptJJDisputeAsync(Arg.Any<string>(), Arg.Any<bool>(), Arg.Any<string>(), Arg.Any<long?>(), Arg.Any<DateTime?>(), Arg.Any<CancellationToken>())
             .Returns(_ => Task.FromResult(oracle));
 
         // setup mapping
@@ -62,10 +62,11 @@ public class OracleDataApiServiceTest
         OracleDataApiService sut = new(_client, _mapper, _mediator, _logger);
 
         // act
-        var actual = await sut.AcceptJJDisputeAsync("abc", true, "123", CancellationToken.None);
+        var modifiedTs = new DateTime(2026, 11, 27, 10, 15, 30);
+        var actual = await sut.AcceptJJDisputeAsync("abc", true, "123", 5L, modifiedTs, CancellationToken.None);
 
         // assert calls were made
-        await _client.Received().AcceptJJDisputeAsync(Arg.Any<string>(), Arg.Any<bool>(), Arg.Any<string>(), Arg.Any<CancellationToken>());
+        await _client.Received().AcceptJJDisputeAsync("abc", true, "123", 5L, modifiedTs, Arg.Any<CancellationToken>());
 
         AssertMapped<Domain.Models.JJDispute, Oracle.JJDispute>(oracle);
 
