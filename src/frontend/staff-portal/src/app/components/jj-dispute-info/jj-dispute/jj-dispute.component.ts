@@ -25,6 +25,7 @@ import { AppConfigService } from 'app/services/app-config.service';
 import { ChangeDetectorRef } from '@angular/core';
 import { ToastService } from '@core/services/toast.service';
 import { Router } from '@angular/router';
+import { DateUtil } from '@shared/utils/date-util';
 
 @Component({
   selector: 'app-jj-dispute',
@@ -113,7 +114,7 @@ export class JJDisputeComponent implements OnInit {
     jjSeized: [null],
     adjudicator: [null],
     comments: [null],
-    dattCd: [null],
+    dattCd: [null, Validators.required],
     adjudicatorName: [{ value: null, disabled: true }]
   });
 
@@ -234,6 +235,8 @@ export class JJDisputeComponent implements OnInit {
 
       if (this.lastUpdatedJJDispute?.mostRecentCourtAppearance) {
         if (!this.lastUpdatedJJDispute.mostRecentCourtAppearance.jjSeized) this.lastUpdatedJJDispute.mostRecentCourtAppearance.jjSeized = JJDisputeCourtAppearanceRoPJjSeized.N;
+        // JUSTIN requires Def Att, so default it to N where the JJ can still change it. View-only tabs show what was saved.
+        if (!this.isViewOnly && !this.lastUpdatedJJDispute.mostRecentCourtAppearance.dattCd) this.lastUpdatedJJDispute.mostRecentCourtAppearance.dattCd = JJDisputeCourtAppearanceRoPDattCd.N;
 
         if (this.type !== TabType.DCF) {
           this.lastUpdatedJJDispute.mostRecentCourtAppearance.adjudicator = this.jjName; // Temporarily force to show the name of the JJ who opened the dipsute in the Court Appearance grid.
@@ -335,15 +338,18 @@ export class JJDisputeComponent implements OnInit {
 
   /**
    * Validates that mandatory fields in Court Appearance section are completed
-   * Shows warning dialog if APP field is blank for Court Appearance hearing types
+   * Shows warning dialog if APP (or, when editable, Def Att) is blank for Court Appearance hearing types
    */
   private validateCourtAppearanceFields(): boolean {
     // Only validate for Court Appearance hearing types
     if (this.tcoDisputeInfo.hearingType === this.HearingTypeCodes.CourtAppearance) {
       const appCdControl = this.courtAppearanceForm.get('appCd');
-      if (!appCdControl?.value) {
-        // Mark the field as touched to show validation errors
+      // Only the JJ can edit Def Att, so don't block staff on a value they can't change
+      const dattCdControl = this.isViewOnly ? null : this.courtAppearanceForm.get('dattCd');
+      if (!appCdControl?.value || (dattCdControl && !dattCdControl.value)) {
+        // Mark the fields as touched to show validation errors
         appCdControl?.markAsTouched();
+        dattCdControl?.markAsTouched();
         
         const data: DialogOptions = {
           titleKey: "Mandatory Data Missing",
@@ -464,6 +470,22 @@ export class JJDisputeComponent implements OnInit {
     this.updateNoAppTs(new Date());
   }
 
+  /**
+   * True when the No APP field holds text that is not a valid date/time (the datepicker reports it as a bsDate error).
+   * Saving is blocked until it is corrected or cleared.
+   */
+  get isNoAppTsInvalid(): boolean {
+    return (!this.isViewOnly || this.isSSEditMode) && this.isNoAppEnabled && !!this.courtAppearanceForm.controls.noAppTs.errors?.bsDate;
+  }
+
+  /**
+   * The No APP time as local time with no offset (yyyy-MM-ddTHH:mm:ss). The form holds a JS Date, which
+   * serializes as UTC with a 'Z' suffix; oracle-data-api rejects that format, so the save failed (TCVP-3602).
+   */
+  private noAppTsForSave(): string | null {
+    return DateUtil.toLocalDateTimeString(this.courtAppearanceForm.value.noAppTs);
+  }
+
   onSave(): void {
     // Update status to in progress unless status is set to review in which case do not change
     if (this.lastUpdatedJJDispute.status !== this.DisputeStatus.Review) {
@@ -492,7 +514,7 @@ export class JJDisputeComponent implements OnInit {
    */
   onSupportStaffSave(): void {
     this.lastUpdatedJJDispute = { ...this.lastUpdatedJJDispute, ...this.ticketInformationForm.value, ...this.contactInformationForm.value, ...this.courtOptionsForm.value };
-    this.lastUpdatedJJDispute.jjDisputeCourtAppearanceRoPs[0] = { ...this.lastUpdatedJJDispute.jjDisputeCourtAppearanceRoPs[0], ...this.courtAppearanceForm.value };
+    this.lastUpdatedJJDispute.jjDisputeCourtAppearanceRoPs[0] = { ...this.lastUpdatedJJDispute.jjDisputeCourtAppearanceRoPs[0], ...this.courtAppearanceForm.value, noAppTs: this.noAppTsForSave() };
 
     this.jjDisputeService.apiJjTicketNumberCascadePut(this.lastUpdatedJJDispute.ticketNumber, this.lastUpdatedJJDispute).subscribe(response => {
       this.isSSEditMode = false;
@@ -600,6 +622,7 @@ export class JJDisputeComponent implements OnInit {
       this.lastUpdatedJJDispute.jjDisputeCourtAppearanceRoPs[0] = {
         ...this.lastUpdatedJJDispute.jjDisputeCourtAppearanceRoPs[0],
         ...this.courtAppearanceForm.value,
+        noAppTs: this.noAppTsForSave(),
         amendments: this.amendmentData ?? undefined
       };
     }
