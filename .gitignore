@@ -26,6 +26,12 @@ bin/
 .vs/
 .vscode/
 
+# Eclipse project files, regenerated from pom.xml by Eclipse or the VS Code Java extension
+.project
+.classpath
+.settings/
+.factorypath
+
 # Visual Studio 2017 auto generated files
 Generated\ Files/
 
