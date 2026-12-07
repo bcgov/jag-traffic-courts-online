@@ -36,7 +36,7 @@ export class UpdateRequestInboxComponent implements OnInit, AfterViewInit {
     'disputantGivenName1',
     // TCVP-3258 - temporarily hiding 'courthouseLocation'
     'hearingDate',
-    'changeOfPlea',
+    'writtenReasonsDocument',
     'adjournmentDocument',
     'status',
     'userAssignedTo'
@@ -109,18 +109,17 @@ export class UpdateRequestInboxComponent implements OnInit, AfterViewInit {
     );
   }
 
-    sortData(sort: Sort){
-      this.sortBy = [sort.active];
-      this.sortDirection = [sort.direction ? sort.direction as SortDirection : SortDirection.Desc];
-      this.currentPage = 1;
-      this.tableFilterService.currentPage[this.tabIndex] = 1;
-      this.getAllDisputesWithPendingUpdates();
-    }
+  sortData(sort: Sort){
+    this.sortBy = [sort.active];
+    this.sortDirection = [sort.direction ? sort.direction as SortDirection : SortDirection.Desc];
+    this.currentPage = 1;
+    this.tableFilterService.currentPage[this.tabIndex] = 1;
+    this.getAllDisputesWithPendingUpdates();
+  }
 
   ngAfterViewInit() {
     this.dataSource.sort = this.tickTbSort;
   }
-
 
   onApplyFilter(dataFilters: TableFilter) {
     if (JSON.stringify(this.previousFilters) !== JSON.stringify(dataFilters)) { // Add this line
