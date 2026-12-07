@@ -9,3 +9,4 @@ Supporting material for individual Jira tickets lives in a folder named after th
 ## Tickets with notes
 
 - `TCVP-3354/`: queries for ARC disputes that were not submitted.
+- `TCVP-3618/`: dispute source type through the stack: decisions, changes by layer, verification, and the follow-up to remove the fallbacks.

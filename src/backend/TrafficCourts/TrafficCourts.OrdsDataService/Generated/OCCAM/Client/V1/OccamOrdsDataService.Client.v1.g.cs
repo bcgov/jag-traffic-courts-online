@@ -3648,6 +3648,9 @@ namespace TrafficCourts.OrdsDataService.Generated.OCCAM.Client.V1
         [Newtonsoft.Json.JsonProperty("disputeId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string DisputeId { get; set; }
 
+        [Newtonsoft.Json.JsonProperty("disputeSourceTypeCd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string DisputeSourceTypeCd { get; set; }
+
         [Newtonsoft.Json.JsonProperty("disputeStatusTypeCd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string DisputeStatusTypeCd { get; set; }
 
