@@ -1,0 +1,265 @@
+[entrypoint] Adding environment variables from /vault/secrets/secrets.env
+[21:14:22 INF] Using MassTransit Transport: RabbitMq
+[21:14:22 INF] Using RSI ticket search service
+[21:14:22 INF] Registered 1 endpoints in 1,276 milliseconds. <s:FastEndpoints.StartupTimer>
+[21:14:23 INF] Service started <s:TrafficCourts.TicketSearch.Rsi.Authentication.RsiTokenRefreshService>
+[21:14:23 INF] Service started <s:TrafficCourts.Common.Authentication.KeycloakTokenRefreshService>
+[21:14:30 INF] FUSION [N=FusionCache I=f130a993fd1244818f02ed9e61430f0c] (O=0HNQGUFMNA9ST): [BP] backplane connected <s:ZiggyCreatures.Caching.Fusion.FusionCache>
+[21:17:03 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-1' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[21:17:03 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-1' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:20:01 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-2' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:20:01 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-2' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:21:38 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-3' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:21:38 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-3' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:22:09 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-4' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:22:09 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-4' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:22:37 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-5' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:22:37 INF] Road Safety service returned error message No payment required for this electronic violation ticket. <s:TrafficCourts.TicketSearch.Rsi.RoadSafetyTicketSearchService>
+[08:22:37 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-5' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:17:17 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-6' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:17:17 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-6' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:27:34 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-7' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:27:34 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-7' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:15:56 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-8' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:15:56 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-8' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:18:24 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-9' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:18:24 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-9' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:18:35 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-10' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:18:35 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-10' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:50:40 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-11' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:50:40 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-11' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[11:05:46 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-12' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[11:05:46 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-12' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[12:24:42 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-13' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[12:24:42 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-13' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:10:28 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-14' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:10:28 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-14' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:23:08 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-15' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:23:08 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-15' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:39:34 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-16' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:39:34 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-16' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:41:44 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-17' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:41:44 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-17' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:42:42 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-18' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:42:42 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-18' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:44:15 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-19' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:44:15 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-19' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:44:28 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-20' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:44:28 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-20' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:44:35 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-17' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:44:35 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-17' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:44:45 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-21' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:44:45 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-21' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:53:39 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-22' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:53:39 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-22' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:55:59 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-23' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:55:59 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-23' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:58:43 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-24' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:58:43 INF] Road Safety service returned error message No payment required for this electronic violation ticket. <s:TrafficCourts.TicketSearch.Rsi.RoadSafetyTicketSearchService>
+[14:58:43 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-24' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:59:42 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-25' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:59:42 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-25' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:03:25 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-26' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:03:25 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-26' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:11:34 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-27' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:11:34 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-27' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:14:01 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-28' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:14:01 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-28' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:25:41 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-23' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:25:41 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-23' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:33:01 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-29' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:33:01 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-29' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:34:32 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-29' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:34:33 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-29' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:38:15 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-30' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:38:15 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-30' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:39:12 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-31' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:39:12 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-31' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:51:31 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-32' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:51:32 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-32' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:52:23 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-32' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:52:24 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-32' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:54:06 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-33' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:54:06 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-33' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:35:47 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-34' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:35:47 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-34' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:36:39 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-35' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:36:39 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-35' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:06:30 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-36' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:06:30 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-36' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:19:27 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-37' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:19:28 INF] Road Safety service returned error message No payment required for this electronic violation ticket. <s:TrafficCourts.TicketSearch.Rsi.RoadSafetyTicketSearchService>
+[10:19:28 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-37' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:38:32 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-38' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:38:32 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-38' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:51:32 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-39' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:51:32 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-39' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:54:28 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-40' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:54:28 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-40' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[11:30:55 INF] FUSION [N=FusionCache I=f130a993fd1244818f02ed9e61430f0c] (O=0HNQGUFMNB648): [BP] backplane re-connected <s:ZiggyCreatures.Caching.Fusion.FusionCache>
+[11:57:10 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[11:57:10 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[11:57:10 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[11:57:10 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[12:11:04 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-41' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[12:11:04 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-41' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[12:12:16 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-42' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[12:12:16 INF] Road Safety service returned error message No payment required for this electronic violation ticket. <s:TrafficCourts.TicketSearch.Rsi.RoadSafetyTicketSearchService>
+[12:12:16 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-42' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[12:23:35 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-43' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[12:23:35 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-43' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:23:25 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-44' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:23:26 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-44' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:39:25 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-45' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:39:25 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-45' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:39:43 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-46' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:39:43 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-46' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:43:57 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-47' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:43:57 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-47' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:46:03 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-48' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:46:03 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-48' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:48:06 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-49' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:48:06 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-49' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:50:18 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-50' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:50:18 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-50' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:50:48 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-51' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:50:48 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-51' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:50:57 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-52' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:50:57 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-52' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:57:32 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-53' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[13:57:32 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-53' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:00:40 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-35' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:00:40 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-35' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:00:49 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-54' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:00:49 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-54' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:01:02 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-55' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:01:02 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-55' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:02:38 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-56' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:02:38 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-56' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:02 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-57' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:02 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-57' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:11 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-58' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:11 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-58' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:35 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-59' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:35 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-59' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:46 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-60' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:46 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-60' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:13:55 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[14:14:08 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-61' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:14:08 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-61' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:49:46 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-62' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:49:46 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-62' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:51:23 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-63' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:51:23 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-63' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:53:50 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-62' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:53:50 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-62' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:54:41 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-64' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:54:41 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-64' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:55:37 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-65' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:55:37 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-65' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:56:27 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-66' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:56:27 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-66' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:56:50 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-67' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[14:56:50 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-67' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:15:05 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-68' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:15:05 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-68' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:24:29 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:24:29 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:24:31 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-69' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:24:31 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-69' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:25:02 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-70' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:25:02 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-70' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:39:28 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-71' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:39:29 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-71' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:42:24 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-72' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:42:24 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-72' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:43:02 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-73' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:43:02 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-73' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:43:47 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:47 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:47 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:47 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:47 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:47 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:47 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:47 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:43:48 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:45:33 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-74' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:45:33 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-74' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:47:10 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-9' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:47:10 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-9' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:48:27 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-75' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:48:27 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-75' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:44 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:45 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:45 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[15:48:45 ERR] Could not authorize user due to an error <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+[16:42:05 WRN] As of "12/04/2026 22:49:42 +00:00", the heartbeat has been running for "00:00:02.3922884" which is longer than "00:00:01". This could be caused by thread pool starvation. <s:Microsoft.AspNetCore.Server.Kestrel>
+[16:42:06 INF] Not Authorized <s:TrafficCourts.Common.Authorization.KeycloakAuthorizationHandler>
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '12/04/2026 22:53:37', Current time (UTC): '12/04/2026 23:42:06'.
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+[16:42:06 WRN] FUSION [N=FusionCache I=f130a993fd1244818f02ed9e61430f0c] (O=0HNQGUFMNBACH K=staff:oracle:v1:all:dispute-list-items): [DC] an error occurred while setting entry in distributed (background) <s:ZiggyCreatures.Caching.Fusion.FusionCache>
+System.OperationCanceledException: The operation was canceled.
+   at System.Threading.CancellationToken.ThrowOperationCanceledException()
+   at ZiggyCreatures.Caching.Fusion.Internals.RunUtils.RunAsyncActionWithTimeoutAsync(Func`2 asyncAction, TimeSpan timeout, Boolean cancelIfTimeout, Action`1 timedOutTaskProcessor, CancellationToken token) in /_/src/ZiggyCreatures.FusionCache/Internals/RunUtils.cs:line 138
+   at ZiggyCreatures.Caching.Fusion.Internals.Distributed.DistributedCacheAccessor.ExecuteOperationAsync(String operationId, String key, Func`2 action, String actionDescription, FusionCacheEntryOptions options, CancellationToken token) in /_/src/ZiggyCreatures.FusionCache/Internals/Distributed/DistributedCacheAccessor_Async.cs:line 22
+[07:18:19 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-76' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[07:18:19 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-76' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:23:07 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-77' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:23:07 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-77' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:34:42 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-78' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:34:42 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-78' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:39:16 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-79' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:39:16 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-79' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:43:18 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-80' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[08:43:18 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-80' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:00:23 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-81' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:00:24 INF] Road Safety service returned error message No payment required for this electronic violation ticket. <s:TrafficCourts.TicketSearch.Rsi.RoadSafetyTicketSearchService>
+[09:00:24 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-81' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:01:53 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-82' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:01:53 INF] Road Safety service returned error message No payment required for this electronic violation ticket. <s:TrafficCourts.TicketSearch.Rsi.RoadSafetyTicketSearchService>
+[09:01:53 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-82' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:41:44 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-83' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:41:45 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-83' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:43:54 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-84' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:43:54 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-84' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:44:06 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-85' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:44:06 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-85' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:44:17 INF] Cannot get dispute OCR Result. No files found with NoticeOfDisputeGuid value 'dispute-guid-83' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[09:44:17 INF] Cannot get dispute Ticket Image. No files found with NoticeOfDisputeGuid value 'dispute-guid-83' <s:TrafficCourts.Staff.Service.Services.DisputeService>
+[10:01:45 WRN] As of "12/07/2026 16:54:50 +00:00", the heartbeat has been running for "00:00:06.7835500" which is longer than "00:00:01". This could be caused by thread pool starvation. <s:Microsoft.AspNetCore.Server.Kestrel>
+[10:43:26 WRN] As of "12/07/2026 17:35:45 +00:00", the heartbeat has been running for "00:33:44.6004890" which is longer than "00:00:01". This could be caused by thread pool starvation. <s:Microsoft.AspNetCore.Server.Kestrel>
+[10:50:04 WRN] As of "12/07/2026 17:44:21 +00:00", the heartbeat has been running for "00:00:10.8005126" which is longer than "00:00:01". This could be caused by thread pool starvation. <s:Microsoft.AspNetCore.Server.Kestrel>
+[11:00:21 WRN] As of "12/07/2026 17:52:09 +00:00", the heartbeat has been running for "00:00:08.4910997" which is longer than "00:00:01". This could be caused by thread pool starvation. <s:Microsoft.AspNetCore.Server.Kestrel>

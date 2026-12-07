@@ -9,3 +9,4 @@ Supporting material for individual Jira tickets lives in a folder named after th
 ## Tickets with notes
 
 - `TCVP-3354/`: queries for ARC disputes that were not submitted.
+- `TCVP-3616/`: PROD incident on 2026-12-07, a hung staff-api pod: timeline, findings, and a sanitized log.
