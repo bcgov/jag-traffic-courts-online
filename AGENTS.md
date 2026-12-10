@@ -26,6 +26,7 @@ The system has Angular portals (`src/frontend/`), .NET services (`src/backend/Tr
 - **When working on a specific Jira ticket:** CHECK `docs/jira-tickets/README.md`.
 - **When changing deployment or OpenShift configuration:** READ `gitops/README.md`.
 - **When using developer tooling (API collections, ticket generator, SQL helpers):** READ `tools/README.md`.
+- **When a test ticket image is needed, or a test ticket theme is set up:** USE `.agents/skills/generate-test-tickets/SKILL.md`.
 - **When reviewing a change or pull request:** ADOPT `.agents/personas/pr-reviewer.md`.
 
 ## Build and test
