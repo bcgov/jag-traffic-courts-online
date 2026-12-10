@@ -12,7 +12,7 @@ The system used to work out where a dispute came from by looking at `ENT_USER_ID
 | `STAF` | Staff Portal |
 | `JSTN` | JUSTIN (not used yet; TCVP-3480) |
 
-The table, the columns and the backfill of existing rows are applied by the database team, not from this repo (see `docs/decisions.md`).
+The table, the columns and the backfill of existing rows are applied by the database team, not from this repo (see `docs/decisions.md`). Their TCO backfill was wrong and is corrected by a script in our TCO 26.6 tag (see "Backfill correction").
 
 ## How disputes are created
 
@@ -38,6 +38,7 @@ The table, the columns and the backfill of existing rows are applied by the data
 |---|---|---|
 | OCCAM packages | SVN `TCO-API-OCCAM` tag 26.6 (r184820, r185334) | `pDisputeSave` takes `pDisputeSourceTypeCd DEFAULT NULL` with the fallback above; `prProcessViolationTicket` reads it, `prViolationTicket` and the dispute queries return it |
 | TCO packages | SVN `TCO-API-TCO` tag 26.6 (r184821, r185335) | `tco_dispute.pDisputeSave` takes it; `prCreateDispute` copies it from OCCAM; `prDisputeGet` returns it |
+| TCO data | SVN `TCO-API-TCO` `Scripts/tco_dispute_source_correction.sql`, tag 26.6 (r185925, last in `driver.sql`) | Corrects the backfilled TCO source from OCCAM (see "Backfill correction") |
 | oracle-data-api | `DisputeSourceType` enum; `Dispute` and `JJDispute` models; mappers; ORDS specs | Accepts the source on create (`UNKNOWN` or null sent as null, so the DB fallback decides), returns it on reads, ignores it on update |
 | .NET | `OracleDataApi.v1_0.json` and clients, `OracleDomainModelMappingProfile`, `SubmitNoticeOfDisputeConsumer`, Staff `DisputeService` | Sets `CITZ` / `STAF` as above |
 | Staff portal | `dispute-source.pipe.ts`, `ticket-status`, `jj-dispute`, `jj-count` | Shows the source and picks statement wording from it |
@@ -57,6 +58,14 @@ Generated code was updated by hand to match generator output: the staff portal A
 | 7 | Older disputes, created before this release | Labels come from the backfilled column |
 
 Tests 1 and 2 also pass through the DB fallback alone; test 6 proves the new code path.
+
+Results (localdev against DEV, 2026-12-10): 1, 2, 5, 6 and 7 pass. 4 passes on older disputes (one `CITZ`, one `STAF`) after the backfill correction. 3 is not run: localdev and DEV have no ARC, so the test disputes never reach JUSTIN, and the `simulateICBCTicketFlow.sql` script can't run as OCCAM or TCO (no execute on `justin_rest` or `justin_vt_interface`).
+
+## Backfill correction
+
+The database team's backfill (TCVP-3564) set `TCO_DISPUTES.DISPUTE_SOURCE_TYPE_CD` from `TCO_DISPUTES.ENT_USER_ID`. That column holds the user that ran the JUSTIN appearance trigger, never `OCCAMORDS`, so every existing TCO dispute became `STAF`. The old rule read the OCCAM dispute's `ENT_USER_ID`. The JJ workspace reads the source from TCO, so online disputes would show "STAFF (OCCAMORDS)" and third-person wording. The OCCAM backfill is correct.
+
+`tco_dispute_source_correction.sql` copies the source from `OCCAM_DISPUTES` through `OCCAM_DISPUTE_ID`. It updates only rows that differ, leaves rows with no OCCAM dispute alone, is safe to re-run, and fails if any rows still differ. It runs last in TCO 26.6, after the database team's changes. In DEV it updated 43 rows, and a re-run updated none. TEST had already run 26.6, so it is being re-run there.
 
 ## Follow-up release
 
