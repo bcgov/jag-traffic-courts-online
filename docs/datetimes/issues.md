@@ -12,8 +12,8 @@ All columns are Oracle `DATE` and store no zone. The convention below is implied
 
 | Convention | Columns |
 |---|---|
-| **UTC** | `OCCAM_DISPUTES.SUBMITTED_DT`, `TCO_DISPUTES.SUBMITTED_DT`, `TCO_DISPUTES.JJ_DECISION_DT`, `TCO_DISPUTES.VTC_ASSIGNED_DTM`, `OCCAM_OUTGOING_EMAILS.EMAIL_SENT_DTM` |
-| **Local** (event time) | `OCCAM_DISPUTES.USER_ASSIGNED_DTM`, `OCCAM_DISPUTE_UPDATE_REQUESTS.STATUS_UPDATE_DTM`, `TCO_DISPUTE_REMARKS.REMARKS_MADE_DTM`, `TCO_COURT_APPEARANCES.DISPUTANT_NOT_PRESENT_DTM` (intended), every `ENT_DTM` / `UPD_DTM` |
+| **UTC** | `OCCAM_DISPUTES.SUBMITTED_DT`, `TCO_DISPUTES.SUBMITTED_DT`, `TCO_DISPUTES.JJ_DECISION_DT`, `OCCAM_OUTGOING_EMAILS.EMAIL_SENT_DTM` |
+| **Local** (event time) | `OCCAM_DISPUTES.USER_ASSIGNED_DTM`, `TCO_DISPUTES.VTC_ASSIGNED_DTM`, `OCCAM_DISPUTE_UPDATE_REQUESTS.STATUS_UPDATE_DTM`, `TCO_DISPUTE_REMARKS.REMARKS_MADE_DTM`, `TCO_COURT_APPEARANCES.DISPUTANT_NOT_PRESENT_DTM` (intended), every `ENT_DTM` / `UPD_DTM` |
 | **Local** (court/ticket wall-clock time) | `OCCAM_DISPUTES.ISSUED_DT`, `OCCAM_VIOLATION_TICKET_UPLOADS.ISSUED_DT`, `TCO_COURT_APPEARANCES.APPEARANCE_DTM`, JUSTIN `APPR_TM` / `APPR_DT`, `TCO_DISPUTES.ICBC_RECEIVED_DT` |
 | **Mixed** | `TCO_DISPUTE_COUNTS.LATEST_PLEA_UPDATE_DTM` (Java writes Local, Staff.Service writes UTC) |
 | **Date-only** | birthdates, `FILING_DT`, `VIOLATION_DT`, `FINE_DUE_DT`, `REVISED_DUE_DT`, `VIOLATION_DATE_DTM`, statute dates |
@@ -61,7 +61,7 @@ Event timestamps such as assignments, decisions, and status changes are therefor
 - **Severity:** Medium. The window is rare, but the failure blocks the save. **Confidence:** Verified (static), Needs runtime check (JDK non-lenient behaviour).
 - **What happens:**
   - `DateTimeDeserializer` parses every date-time as `America/Vancouver` with `setLenient(false)` ([DateTimeDeserializer.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/config/DateTimeDeserializer.java#L37)).
-  - UTC values arrive as offset-less strings: `SubmittedTs`, `EmailSentTs`, and the JJ-save values `JjDecisionDate`, `VtcAssignedTs`, `LatestPleaUpdateTs`.
+  - UTC values arrive as offset-less strings: `SubmittedTs`, `EmailSentTs`, and the JJ-save values `JjDecisionDate`, `LatestPleaUpdateTs`.
   - A non-lenient `GregorianCalendar` throws for a local time that does not exist, such as `02:30` on the spring-forward Sunday. `SimpleDateFormat.parse` reports this as a `ParseException`, so Java returns an error.
 - **Example:** a citizen submits on Saturday 2026-03-07 18:30 PST. `SubmittedTs` = `2026-03-08T02:30:00` (UTC). Vancouver moves its clocks forward at 02:00 on 2026-03-08, so Java cannot parse it. `SubmitNoticeOfDisputeConsumer` fails and retries, and the dispute is **not saved**. Any later JJ save carrying that `SubmittedTs` fails in the same way.
 - **Also:**
@@ -74,12 +74,13 @@ Event timestamps such as assignments, decisions, and status changes are therefor
 <a id="i-4"></a>
 ### I-4 JJ (TCO) VTC auto-unassign compares a Local threshold with a UTC column
 
+- **Status:** Fixed in TCVP-3600 (TCO DB tag 26.6).
 - **Severity:** Medium. **Confidence:** Verified (static).
-- **What happens:**
-  - `JJDisputeService.unassignJJDisputes` computes `new Date() - 1h` and formats it as Vancouver wall-clock time ([JJDisputeService.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/service/JJDisputeService.java#L121), [DateUtil.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/util/DateUtil.java#L27)).
-  - `pDisputeUnassignVtc` compares it with `VTC_ASSIGNED_DTM`, which is written as `SYS_EXTRACT_UTC(CURRENT_TIMESTAMP)` ([tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L478), [tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L499)).
-- **Effect:** JJ disputes stay assigned to a VTC staff member for about **9 h (PST) / 8 h (PDT)** instead of 1 h. The OCCAM equivalent is consistent, because both sides there are Local `SYSDATE`.
-- **Fix:** use one convention. Either write `VTC_ASSIGNED_DTM` with `SYSDATE` (matching OCCAM `USER_ASSIGNED_DTM`), or have the database compute the threshold, for example `SYS_EXTRACT_UTC(SYSTIMESTAMP) - 1/24`. The Staff.Service `UtcToLocalTime` for `VtcAssignedTs` must change with it.
+- **What happened:**
+  - `JJDisputeService.unassignJJDisputes` computed `new Date() - 1h` and formatted it as Vancouver wall-clock time.
+  - `pDisputeUnassignVtc` compared it with `VTC_ASSIGNED_DTM`, which was written as `SYS_EXTRACT_UTC(CURRENT_TIMESTAMP)`.
+- **Effect:** JJ disputes stayed assigned to a VTC staff member for about **8 h** instead of 1 h (9 h in winter before BC moved to permanent daylight time in 2026).
+- **Fix applied:** `pDisputeAssignVtc` now writes `VTC_ASSIGNED_DTM` with `SYSDATE`, matching OCCAM `USER_ASSIGNED_DTM` ([tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L482)). Staff.Service no longer applies `UtcToLocalTime` / `LocalToUtcTime` to `VtcAssignedTs`. The timeout is now configurable with `UNASSIGN_JJDISPUTES_TIMEOUT_MINUTES` (default 30) ([JJDisputeService.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/service/JJDisputeService.java#L123)).
 
 <a id="i-5"></a>
 ### I-5 OCCAM update-request list converts a date-only JJ decision date as if it were a UTC timestamp
@@ -124,8 +125,8 @@ Event timestamps such as assignments, decisions, and status changes are therefor
 ### I-8 `X-Timezone` is applied to only some fields, so Edmonton users see mixed zones
 
 - **Severity:** Low (design). **Confidence:** Verified (static).
-- **Converted to the user's zone:** submitted, JJ decision, VTC assigned (TCO), latest plea update, email sent ([B8](serialization-boundaries.md#b8-conversion-helpers-trafficcourtscore)).
-- **Shown as Vancouver digits without a label:** issued date/time, appearance and no-app times, staff assigned (OCCAM), update-request status timestamp, remark and file-history times (`ENT_DTM`), update-request "requested" times.
+- **Converted to the user's zone:** submitted, JJ decision, latest plea update, email sent ([B8](serialization-boundaries.md#b8-conversion-helpers-trafficcourtscore)).
+- **Shown as Vancouver digits without a label:** issued date/time, appearance and no-app times, staff assigned (OCCAM), VTC assigned (TCO, since TCVP-3600), update-request status timestamp, remark and file-history times (`ENT_DTM`), update-request "requested" times.
 - **Printing:** DCF and WR documents mix both conventions, and the printed submitted time depends on who printed the document ([external-services-datetimes.md](external-services-datetimes.md#cdogs-staff-print-to-pdf)).
 - **Effect:** an Edmonton user looking at one screen sees "submitted 11:00" (Edmonton) next to "status updated 10:00" (Vancouver) for events that happened at the same moment.
 - **Fix:** decide which values are *event instants*, and convert all of them to the user's zone. Decide which are *court or ticket wall-clock* values, and either label them with the court's zone or leave them unconverted on purpose. Then apply that rule everywhere, including print.
@@ -234,7 +235,7 @@ Event timestamps such as assignments, decisions, and status changes are therefor
 <a id="s-1"></a>
 ### S-1 Choose one storage convention for event timestamps
 
-- Event timestamps are split between UTC (`SUBMITTED_DT`, `JJ_DECISION_DT`, `VTC_ASSIGNED_DTM`, `EMAIL_SENT_DTM`) and Local (`USER_ASSIGNED_DTM`, `STATUS_UPDATE_DTM`, `REMARKS_MADE_DTM`, `DISPUTANT_NOT_PRESENT_DTM`, all `ENT_DTM`).
+- Event timestamps are split between UTC (`SUBMITTED_DT`, `JJ_DECISION_DT`, `EMAIL_SENT_DTM`) and Local (`USER_ASSIGNED_DTM`, `VTC_ASSIGNED_DTM`, `STATUS_UPDATE_DTM`, `REMARKS_MADE_DTM`, `DISPUTANT_NOT_PRESENT_DTM`, all `ENT_DTM`).
 - Pick one convention, and record it in DDL column comments.
 - Court and ticket wall-clock values (`ISSUED_DT`, `APPEARANCE_DTM` / `APPR_TM`) should stay Local, because JUSTIN owns them.
 - If the event columns all became UTC, the I-4 and I-6 type bugs could not happen. If they all became Local, every `UtcToLocalTime` / `LocalToUtcTime` call would go away for Vancouver users, but Edmonton users would still need conversion.

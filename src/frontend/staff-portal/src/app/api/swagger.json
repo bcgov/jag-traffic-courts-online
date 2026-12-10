@@ -6912,6 +6912,12 @@
             "format": "date-time",
             "nullable": true
           },
+          "vtcAssignmentReleaseTs": {
+            "type": "string",
+            "description": "When the VTC assignment is expected to be released, in the user's time zone.",
+            "format": "date-time",
+            "nullable": true
+          },
           "appearanceCourthouseId": {
             "type": "number",
             "format": "double",
@@ -8906,6 +8912,12 @@
             "type": "string",
             "nullable": true
           },
+          "userAssignmentReleaseTs": {
+            "type": "string",
+            "description": "When the assignment is expected to be released, in the user's time zone.",
+            "format": "date-time",
+            "nullable": true
+          },
           "disputantDetectedOcrIssues": {
             "$ref": "#/components/schemas/DisputeDisputantDetectedOcrIssues"
           },
@@ -8996,6 +9008,12 @@
           },
           "userAssignedTo": {
             "type": "string",
+            "nullable": true
+          },
+          "userAssignmentReleaseTs": {
+            "type": "string",
+            "description": "When the assignment is expected to be released, in the user's time zone.",
+            "format": "date-time",
             "nullable": true
           },
           "disputantDetectedOcrIssues": {

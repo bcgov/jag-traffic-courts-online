@@ -28,6 +28,10 @@ export interface OccamDisputeWithUpdateRequestListItemModel {
     filingDate?: string | null;
     requestCourtAppearanceYn?: DisputeRequestCourtAppearanceYn;
     userAssignedTo?: string | null;
+    /**
+     * When the assignment is expected to be released, in the user\'s time zone.
+     */
+    userAssignmentReleaseTs?: string | null;
     disputantDetectedOcrIssues?: DisputeDisputantDetectedOcrIssues;
     systemDetectedOcrIssues?: DisputeSystemDetectedOcrIssues;
     interpreterRequired?: DisputeInterpreterRequired;

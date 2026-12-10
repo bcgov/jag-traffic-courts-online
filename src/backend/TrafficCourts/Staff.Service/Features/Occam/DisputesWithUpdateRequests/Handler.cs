@@ -10,11 +10,13 @@ namespace TrafficCourts.Staff.Service.Features.Occam.DisputesWithUpdateRequests;
 public class Handler : IRequestHandler<Request, Response>
 {
     private readonly IOccamDisputeWithUpdateRequestRepository _repository;
+    private readonly AssignmentTimeouts _assignmentTimeouts;
     private readonly Serilog.ILogger _logger;
 
-    public Handler(IOccamDisputeWithUpdateRequestRepository repository, Serilog.ILogger logger)
+    public Handler(IOccamDisputeWithUpdateRequestRepository repository, AssignmentTimeouts assignmentTimeouts, Serilog.ILogger logger)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _assignmentTimeouts = assignmentTimeouts ?? throw new ArgumentNullException(nameof(assignmentTimeouts));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
@@ -348,6 +350,7 @@ public class Handler : IRequestHandler<Request, Response>
             filingDate = dispute.filing_dt,
             requestCourtAppearanceYn = dispute.request_court_appearance_yn == "Y" ? DisputeRequestCourtAppearanceYn.Y : DisputeRequestCourtAppearanceYn.N,
             userAssignedTo = dispute.user_assigned_to,
+            userAssignmentReleaseTs = AssignmentTimeouts.GetReleaseTs(dispute.user_assigned_dtm, _assignmentTimeouts.DisputeMinutes, timeZone),
             disputantDetectedOcrIssues = dispute.disputant_detect_ocr_issues_yn == "Y" ? DisputeDisputantDetectedOcrIssues.Y : DisputeDisputantDetectedOcrIssues.N,
             systemDetectedOcrIssues = dispute.system_detect_ocr_issues_yn == "Y" ? DisputeSystemDetectedOcrIssues.Y : DisputeSystemDetectedOcrIssues.N,
             interpreterRequired = dispute.interpreter_required_yn == "Y" ? DisputeInterpreterRequired.Y : DisputeInterpreterRequired.N,

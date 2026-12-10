@@ -35,6 +35,8 @@ public class DisputeCaseFileSummary
     public string JjAssignedTo { get; set; }
     public string VtcAssignedTo { get; set; }
     public DateTime? VtcAssignedTs { get; set; }
+    /// <summary>When the VTC assignment is expected to be released, in the user's time zone.</summary>
+    public DateTimeOffset? VtcAssignmentReleaseTs { get; set; }
 
     public decimal? AppearanceCourthouseId { get; set; }
     public string? AppearanceCourthouseName { get; set; }

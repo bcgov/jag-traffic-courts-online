@@ -43,8 +43,8 @@ The schedulers set no zone, so they use the JVM default (Vancouver) ([DisputeTas
 
 | Job | Threshold | Column compared | Assessment |
 |---|---|---|---|
-| OCCAM dispute unassign | `new Date() - 30 min` → `DateUtil.formatAsDateTime`, **Local** ([DisputeService.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/service/DisputeService.java#L369)) | `OCCAM_DISPUTES.USER_ASSIGNED_DTM` (Local, `SYSDATE`) ([occam_violation_ticket_body.sql](../../database/occam/definitions/Packages/occam_violation_ticket_body.sql#L1083)) | Correct |
-| TCO VTC unassign | `new Date() - 1 h` → **Local** ([JJDisputeService.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/service/JJDisputeService.java#L121)) | `TCO_DISPUTES.VTC_ASSIGNED_DTM` (**UTC**) ([tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L499)) | **Wrong** ([I-4](issues.md#i-4)) |
+| OCCAM dispute unassign | `new Date() - UNASSIGN_DISPUTES_TIMEOUT_MINUTES` (default 30) → `DateUtil.formatAsDateTime`, **Local** ([DisputeService.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/service/DisputeService.java#L373)) | `OCCAM_DISPUTES.USER_ASSIGNED_DTM` (Local, `SYSDATE`) ([occam_violation_ticket_body.sql](../../database/occam/definitions/Packages/occam_violation_ticket_body.sql#L1083)) | Correct |
+| TCO VTC unassign | `new Date() - UNASSIGN_JJDISPUTES_TIMEOUT_MINUTES` (default 30) → **Local** ([JJDisputeService.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/service/JJDisputeService.java#L123)) | `TCO_DISPUTES.VTC_ASSIGNED_DTM` (Local, `SYSDATE`) ([tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L503)) | Correct. Fixed in TCVP-3600 ([I-4](issues.md#i-4)) |
 
 ---
 
@@ -63,8 +63,8 @@ The schedulers set no zone, so they use the JVM default (Vancouver) ([DisputeTas
 | Workflow.Service | `_clock.GetUtcNow()` | UTC | Email sent / filtered; saga checked / verified |
 | ARC service | `TimeProvider.GetLocalNow()` | Local | ARC transaction date/time |
 | Java | `new Date()`, formatted Local | Local | `statusUpdateTs`, `latestPleaUpdateTs`, `remarksMadeTs`; unassign thresholds; `isSameDay` recall rule |
-| Oracle | `SYSDATE` | Local | `USER_ASSIGNED_DTM`; `appear_less_than_14`; appearances `>= SYSDATE-5` ([occam_query_body.sql](../../database/occam/definitions/Packages/occam_query_body.sql#L671)); audit columns |
-| Oracle | `SYS_EXTRACT_UTC(CURRENT_TIMESTAMP)` | UTC | `VTC_ASSIGNED_DTM`, `JJ_DECISION_DT` |
+| Oracle | `SYSDATE` | Local | `USER_ASSIGNED_DTM`; `VTC_ASSIGNED_DTM`; `appear_less_than_14`; appearances `>= SYSDATE-5` ([occam_query_body.sql](../../database/occam/definitions/Packages/occam_query_body.sql#L671)); audit columns |
+| Oracle | `SYS_EXTRACT_UTC(CURRENT_TIMESTAMP)` | UTC | `JJ_DECISION_DT` |
 | Oracle | `CURRENT_DATE` | Session zone | Picks the current JUSTIN address ([tco_query_body.sql](../../database/tco/definitions/Packages/tco_query_body.sql#L1040), [I-20](issues.md#i-20)) |
 
 "Today" is decided in several different places: the browser (user zone), the .NET and Java servers (Vancouver), and Oracle (Vancouver, UTC, or the session zone). For an Edmonton user between 00:00 and 01:00 Edmonton time, the browser's "today" is one day ahead of the server's.

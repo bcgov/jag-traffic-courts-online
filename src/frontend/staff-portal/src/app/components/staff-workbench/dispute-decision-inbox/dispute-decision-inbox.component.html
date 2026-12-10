@@ -107,7 +107,7 @@
         Assigned
       </th>
       <td mat-cell *matCellDef="let element">
-        <span>{{ element.vtcAssignedTo ? element.vtcAssignedTo : "Unassigned" }}</span>
+        <span title="{{ element.vtcAssignedTo ? (element.vtcAssignmentReleaseTs | assignmentRelease) : '' }}">{{ element.vtcAssignedTo ? element.vtcAssignedTo : "Unassigned" }}</span>
       </td>
     </ng-container>
 

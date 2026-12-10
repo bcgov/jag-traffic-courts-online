@@ -38,6 +38,10 @@ export interface DisputeCaseFileSummary {
     jjAssignedTo?: string | null;
     vtcAssignedTo?: string | null;
     vtcAssignedTs?: string | null;
+    /**
+     * When the VTC assignment is expected to be released, in the user\'s time zone.
+     */
+    vtcAssignmentReleaseTs?: string | null;
     appearanceCourthouseId?: number | null;
     appearanceCourthouseName?: string | null;
     appearanceRoomCode?: string | null;

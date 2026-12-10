@@ -51,15 +51,15 @@ Write path: staff-portal → Staff.Service `JJController` / `JJDisputeService.Su
 
 ## 3. VTC assignment timestamp (TCO)
 
-**Storage:** `TCO_DISPUTES.VTC_ASSIGNED_DTM`. **Convention: UTC** (`SYS_EXTRACT_UTC(CURRENT_TIMESTAMP)`, [tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L478)).
+**Storage:** `TCO_DISPUTES.VTC_ASSIGNED_DTM`. **Convention: Local** (`SYSDATE`, [tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L482)), matching OCCAM `USER_ASSIGNED_DTM`. It was UTC before TCVP-3600 ([I-4](issues.md#i-4)).
 
 | # | Stage | Field (model) | Zone in → out | Conversion / notes |
 |---|---|---|---|---|
-| 1 | ORDS `POST assignDisputeVtc` | `VTC_ASSIGNED_DTM` | — → UTC | Set by the database |
-| 2 | v1 / v2 read | `JJDispute.VtcAssignedTs`, `DisputeCaseFileSummary.VtcAssignedTs` | UTC → Local (X-Timezone) | `UtcToLocalTime`. [ModelExtensions.cs](../../src/backend/TrafficCourts/TrafficCourts.Core/Domain/Models/ModelExtensions.cs#L29), [ModelExtensions.cs](../../src/backend/TrafficCourts/TrafficCourts.Core/Domain/Models/ModelExtensions.cs#L145) |
-| 3 | JJ save | `JJDispute.VtcAssignedTs` | Local (X-Timezone) → UTC | `LocalToUtcTime`. Ignored by ORDS ([I-14](issues.md#i-14)) |
-| 4 | Java scheduled unassign | `hourAgo = new Date() - 1h` → `DateUtil.formatAsDateTime` → `assignedBeforeTs` | — → **Local** | [JJDisputeService.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/service/JJDisputeService.java#L121), [JJDisputeRepositoryImpl.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/repository/impl/ords/JJDisputeRepositoryImpl.java#L66) |
-| 5 | ORDS `tco_dispute.pDisputeUnassignVtc` | `VTC_ASSIGNED_DTM <= pAssignedBeforeTs` | **UTC column vs Local threshold** | **Wrong.** Disputes stay assigned for about 9 h (PST) or 8 h (PDT), not 1 h ([I-4](issues.md#i-4)). [tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L499) |
+| 1 | ORDS `POST assignDisputeVtc` | `VTC_ASSIGNED_DTM` | — → Local | Set by the database |
+| 2 | v1 / v2 read | `JJDispute.VtcAssignedTs`, `DisputeCaseFileSummary.VtcAssignedTs` | Local → Local | Nothing. Same Edmonton display caveat as OCCAM ([I-8](issues.md#i-8)) |
+| 3 | JJ save | `JJDispute.VtcAssignedTs` | Local → Local | Nothing. Ignored by ORDS ([I-14](issues.md#i-14)) |
+| 4 | Java scheduled unassign | `new Date() - timeout-minutes` (`UNASSIGN_JJDISPUTES_TIMEOUT_MINUTES`, default 30) → `DateUtil.formatAsDateTime` → `assignedBeforeTs` | — → Local | [JJDisputeService.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/service/JJDisputeService.java#L123), [JJDisputeRepositoryImpl.java](../../src/backend/oracle-data-api/src/main/java/ca/bc/gov/open/jag/tco/oracledataapi/repository/impl/ords/JJDisputeRepositoryImpl.java#L66) |
+| 5 | ORDS `tco_dispute.pDisputeUnassignVtc` | `VTC_ASSIGNED_DTM <= pAssignedBeforeTs` | Local vs Local | Correct. [tco_dispute_body.sql](../../database/tco/definitions/Packages/tco_dispute_body.sql#L503) |
 
 ---
 

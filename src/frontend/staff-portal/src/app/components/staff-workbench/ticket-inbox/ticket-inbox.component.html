@@ -149,7 +149,7 @@
         Assigned
       </th>
       <td mat-cell *matCellDef="let element">
-        <span [style.font-weight]="isNew(element) ? 'bold' : 'none'" title="{{ element.userAssignedTs | date: 'dd-MMM-yyyy' }}">
+        <span [style.font-weight]="isNew(element) ? 'bold' : 'none'" title="{{ element.userAssignedTo ? (element.userAssignmentReleaseTs | assignmentRelease) : '' }}">
           {{ element.userAssignedTo ? element.userAssignedTo : "Unassigned" }}
         </span>
       </td>

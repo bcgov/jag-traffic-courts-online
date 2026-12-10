@@ -8,6 +8,10 @@ global:
     # 'dev/', 'test/' or ''
     path: ''
   env:
+    # Assignment timeouts, shared by oracle-data-api (unassign jobs) and staff-api (inbox "locked until" tooltip).
+    # Do not override these in a single service's env, or the tooltip will disagree with the actual unlock time.
+    "UNASSIGN_DISPUTES_TIMEOUT_MINUTES": "30"
+    "UNASSIGN_JJDISPUTES_TIMEOUT_MINUTES": "30"
 
 arc-dispute-api:
   image:
@@ -73,7 +77,6 @@ oracle-data-api:
     "SPLUNK_URL": "https://hec.monitoring.ag.gov.bc.ca:8088"
     "UNASSIGN_DISPUTES_CRON": "0 0/5 * * * *"
     "UNASSIGN_DISPUTES_ENABLED": "true"
-    "UNASSIGN_DISPUTES_TIMEOUT_MINUTES": "30"
 
 staff-api:
   image:

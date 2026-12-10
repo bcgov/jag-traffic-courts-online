@@ -34,6 +34,8 @@ public class OccamDisputeListItemModel
     public DateTime? filingDate { get; set; }
     public DisputeRequestCourtAppearanceYn requestCourtAppearanceYn { get; set; }
     public string userAssignedTo { get; set; }
+    /// <summary>When the assignment is expected to be released, in the user's time zone.</summary>
+    public DateTimeOffset? userAssignmentReleaseTs { get; set; }
     public DisputeDisputantDetectedOcrIssues disputantDetectedOcrIssues { get; set; }
     public DisputeSystemDetectedOcrIssues systemDetectedOcrIssues { get; set; }
     public DisputeInterpreterRequired interpreterRequired { get; set; }

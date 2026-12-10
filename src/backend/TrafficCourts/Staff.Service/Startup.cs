@@ -26,6 +26,7 @@ public static class Startup
         Assembly assembly = Assembly.GetExecutingAssembly();
 
         builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton(AssignmentTimeouts.FromConfiguration(builder.Configuration));
 
 
         // Add services to the container.

@@ -177,6 +177,8 @@ app.config.json
 | UNASSIGN_DISPUTES_CRON
 | UNASSIGN_DISPUTES_ENABLED
 | UNASSIGN_DISPUTES_TIMEOUT_MINUTES
+| UNASSIGN_JJDISPUTES_CRON
+| UNASSIGN_JJDISPUTES_TIMEOUT_MINUTES
 
 ## staff-api
 
@@ -205,6 +207,8 @@ app.config.json
 | OAuth__TokenUri
 | OAuth__ClientId
 | OAuth__ClientSecret | Yes | 
+| UNASSIGN_DISPUTES_TIMEOUT_MINUTES | | 30 | Shared with oracle-data-api through Helm `global.env`. Used to show when an assignment is expected to be released |
+| UNASSIGN_JJDISPUTES_TIMEOUT_MINUTES | | 30 | Shared with oracle-data-api through Helm `global.env`. Used to show when a VTC assignment is expected to be released |
 | 
 
 ## staff-web
