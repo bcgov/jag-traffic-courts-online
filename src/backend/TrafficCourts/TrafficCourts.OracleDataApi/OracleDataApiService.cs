@@ -31,11 +31,11 @@ internal partial class OracleDataApiService : IOracleDataApiService
 
     #region IOracleDataApiClient methods
 
-    public async Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, CancellationToken cancellationToken)
+    public async Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, long? courtAppearanceId, DateTime? courtAppearanceModifiedTs, CancellationToken cancellationToken)
     {
         try
         {
-            Oracle.JJDispute oracle = await _client.AcceptJJDisputeAsync(ticketNumber, checkVTCAssigned, partId, cancellationToken);
+            Oracle.JJDispute oracle = await _client.AcceptJJDisputeAsync(ticketNumber, checkVTCAssigned, partId, courtAppearanceId, courtAppearanceModifiedTs, cancellationToken);
 
             await PublishDisputeChanged(oracle, cancellationToken);
 

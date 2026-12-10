@@ -583,8 +583,9 @@ export class JJDisputeComponent implements OnInit {
     this.dialog.open(ConfirmDialogComponent, { data, width: "40%" }).afterClosed()
       .subscribe((action: any) => {
         if (action) {
+          // TCVP-3607 send the court appearance shown on screen, so JUSTIN is updated for that appearance
           this.jjDisputeService.apiJjTicketNumberAcceptPut(this.lastUpdatedJJDispute.ticketNumber,
-            this.type === TabType.DECISION_VALIDATION).subscribe(response => {
+            this.type === TabType.DECISION_VALIDATION, this.lastUpdatedJJDispute.mostRecentCourtAppearance).subscribe(response => {
             this.onBackClicked();
           });
         }

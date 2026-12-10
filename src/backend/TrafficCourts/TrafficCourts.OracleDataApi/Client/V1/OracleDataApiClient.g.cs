@@ -138,18 +138,22 @@ namespace TrafficCourts.OracleDataApi.Client.V1
         /// Updates the status of a particular JJDispute record to ACCEPTED.
         /// </summary>
         /// <param name="partId">Adjudicator's participant ID</param>
+        /// <param name="courtAppearanceId">TCVP-3607 ID of the court appearance shown to the user. Required when the dispute has court appearances.</param>
+        /// <param name="courtAppearanceModifiedTs">TCVP-3607 The court appearance's modifiedTs as it was loaded (yyyy-MM-ddTHH:mm:ss).</param>
         /// <returns>Ok. Updated JJDispute record returned.</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId);
+        System.Threading.Tasks.Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, long? courtAppearanceId, System.DateTime? courtAppearanceModifiedTs);
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <summary>
         /// Updates the status of a particular JJDispute record to ACCEPTED.
         /// </summary>
         /// <param name="partId">Adjudicator's participant ID</param>
+        /// <param name="courtAppearanceId">TCVP-3607 ID of the court appearance shown to the user. Required when the dispute has court appearances.</param>
+        /// <param name="courtAppearanceModifiedTs">TCVP-3607 The court appearance's modifiedTs as it was loaded (yyyy-MM-ddTHH:mm:ss).</param>
         /// <returns>Ok. Updated JJDispute record returned.</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        System.Threading.Tasks.Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, System.Threading.CancellationToken cancellationToken);
+        System.Threading.Tasks.Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, long? courtAppearanceId, System.DateTime? courtAppearanceModifiedTs, System.Threading.CancellationToken cancellationToken);
 
         /// <summary>
         /// Updates each JJ Dispute based on the passed in ticket numbers to assign them to a specific JJ or unassign them if JJ not specified.
@@ -1587,11 +1591,13 @@ namespace TrafficCourts.OracleDataApi.Client.V1
         /// Updates the status of a particular JJDispute record to ACCEPTED.
         /// </summary>
         /// <param name="partId">Adjudicator's participant ID</param>
+        /// <param name="courtAppearanceId">TCVP-3607 ID of the court appearance shown to the user. Required when the dispute has court appearances.</param>
+        /// <param name="courtAppearanceModifiedTs">TCVP-3607 The court appearance's modifiedTs as it was loaded (yyyy-MM-ddTHH:mm:ss).</param>
         /// <returns>Ok. Updated JJDispute record returned.</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual System.Threading.Tasks.Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId)
+        public virtual System.Threading.Tasks.Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, long? courtAppearanceId, System.DateTime? courtAppearanceModifiedTs)
         {
-            return AcceptJJDisputeAsync(ticketNumber, checkVTCAssigned, partId, System.Threading.CancellationToken.None);
+            return AcceptJJDisputeAsync(ticketNumber, checkVTCAssigned, partId, courtAppearanceId, courtAppearanceModifiedTs, System.Threading.CancellationToken.None);
         }
 
         /// <param name="cancellationToken">A cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
@@ -1599,9 +1605,11 @@ namespace TrafficCourts.OracleDataApi.Client.V1
         /// Updates the status of a particular JJDispute record to ACCEPTED.
         /// </summary>
         /// <param name="partId">Adjudicator's participant ID</param>
+        /// <param name="courtAppearanceId">TCVP-3607 ID of the court appearance shown to the user. Required when the dispute has court appearances.</param>
+        /// <param name="courtAppearanceModifiedTs">TCVP-3607 The court appearance's modifiedTs as it was loaded (yyyy-MM-ddTHH:mm:ss).</param>
         /// <returns>Ok. Updated JJDispute record returned.</returns>
         /// <exception cref="ApiException">A server side error occurred.</exception>
-        public virtual async System.Threading.Tasks.Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, System.Threading.CancellationToken cancellationToken)
+        public virtual async System.Threading.Tasks.Task<JJDispute> AcceptJJDisputeAsync(string ticketNumber, bool checkVTCAssigned, string partId, long? courtAppearanceId, System.DateTime? courtAppearanceModifiedTs, System.Threading.CancellationToken cancellationToken)
         {
             if (ticketNumber == null)
                 throw new System.ArgumentNullException("ticketNumber");
@@ -1630,6 +1638,14 @@ namespace TrafficCourts.OracleDataApi.Client.V1
                     if (partId != null)
                     {
                         urlBuilder_.Append(System.Uri.EscapeDataString("partId")).Append('=').Append(System.Uri.EscapeDataString(ConvertToString(partId, System.Globalization.CultureInfo.InvariantCulture))).Append('&');
+                    }
+                    if (courtAppearanceId != null)
+                    {
+                        urlBuilder_.Append(System.Uri.EscapeDataString("courtAppearanceId")).Append('=').Append(System.Uri.EscapeDataString(ConvertToString(courtAppearanceId, System.Globalization.CultureInfo.InvariantCulture))).Append('&');
+                    }
+                    if (courtAppearanceModifiedTs != null)
+                    {
+                        urlBuilder_.Append(System.Uri.EscapeDataString("courtAppearanceModifiedTs")).Append('=').Append(System.Uri.EscapeDataString(courtAppearanceModifiedTs.Value.ToString("s", System.Globalization.CultureInfo.InvariantCulture))).Append('&');
                     }
                     urlBuilder_.Length--;
 
@@ -1663,7 +1679,7 @@ namespace TrafficCourts.OracleDataApi.Client.V1
                             {
                                 throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
                             }
-                            throw new ApiException<FileResponse>("Bad Request.", status_, objectResponse_.Text, headers_, objectResponse_.Object, null);
+                            throw new ApiException<FileResponse>("Bad Request. A court appearance ID is required when the dispute has court appearances.", status_, objectResponse_.Text, headers_, objectResponse_.Object, null);
                         }
                         else
                         if (status_ == 404)
@@ -1684,6 +1700,26 @@ namespace TrafficCourts.OracleDataApi.Client.V1
                                 throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
                             }
                             throw new ApiException<FileResponse>("A JJDispute status can only be set to ACCEPTED iff status is CONFIRMED. Update failed.", status_, objectResponse_.Text, headers_, objectResponse_.Object, null);
+                        }
+                        else
+                        if (status_ == 409)
+                        {
+                            var objectResponse_ = await ReadObjectResponseAsync<FileResponse>(response_, headers_, cancellationToken).ConfigureAwait(false);
+                            if (objectResponse_.Object == null)
+                            {
+                                throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
+                            }
+                            throw new ApiException<FileResponse>("The JJDispute is assigned to a different VTC user. Update failed.", status_, objectResponse_.Text, headers_, objectResponse_.Object, null);
+                        }
+                        else
+                        if (status_ == 412)
+                        {
+                            var objectResponse_ = await ReadObjectResponseAsync<FileResponse>(response_, headers_, cancellationToken).ConfigureAwait(false);
+                            if (objectResponse_.Object == null)
+                            {
+                                throw new ApiException("Response was null which was not expected.", status_, objectResponse_.Text, headers_, null);
+                            }
+                            throw new ApiException<FileResponse>("The court appearance was changed or removed after it was loaded. Refresh and try again.", status_, objectResponse_.Text, headers_, objectResponse_.Object, null);
                         }
                         else
                         if (status_ == 500)
@@ -5971,6 +6007,9 @@ namespace TrafficCourts.OracleDataApi.Client.V1
         [Newtonsoft.Json.JsonProperty("comments", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         [System.ComponentModel.DataAnnotations.StringLength(4000)]
         public string Comments { get; set; }
+
+        [Newtonsoft.Json.JsonProperty("modifiedTs", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public System.DateTime? ModifiedTs { get; set; }
 
         [Newtonsoft.Json.JsonProperty("amendments", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public JJDisputeCourtAppearanceAmendments Amendments { get; set; }

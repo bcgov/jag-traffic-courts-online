@@ -57,6 +57,16 @@ public class ControllerAdvisor {
 	}
 
 	/**
+	 * Returns an API HTTP error code of 412 if the request was based on data that has since changed.
+	 */
+	@ExceptionHandler(StaleDataException.class)
+	@ResponseStatus(HttpStatus.PRECONDITION_FAILED)
+	public ResponseEntity<Object> handleStaleDataException(StaleDataException ex) {
+		logger.debug("handleStaleDataException", ex);
+		return getResponse(HttpStatus.PRECONDITION_FAILED, "Data Changed", ex);
+	}
+
+	/**
 	 * Returns an API HTTP error code of 400 if there are validation errors.
 	 */
 	@ExceptionHandler(MethodArgumentNotValidException.class)

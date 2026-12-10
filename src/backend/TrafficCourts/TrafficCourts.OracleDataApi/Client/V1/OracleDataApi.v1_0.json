@@ -411,11 +411,25 @@
             "description": "Adjudicator's participant ID",
             "required": false,
             "schema": { "type": "string" }
+          },
+          {
+            "name": "courtAppearanceId",
+            "in": "query",
+            "description": "TCVP-3607 ID of the court appearance shown to the user. Required when the dispute has court appearances.",
+            "required": false,
+            "schema": { "type": "integer", "format": "int64" }
+          },
+          {
+            "name": "courtAppearanceModifiedTs",
+            "in": "query",
+            "description": "TCVP-3607 The court appearance's modifiedTs as it was loaded (yyyy-MM-ddTHH:mm:ss).",
+            "required": false,
+            "schema": { "type": "string", "format": "date-time" }
           }
         ],
         "responses": {
           "400": {
-            "description": "Bad Request.",
+            "description": "Bad Request. A court appearance ID is required when the dispute has court appearances.",
             "content": { "*/*": { "schema": { "type": "object" } } }
           },
           "404": {
@@ -424,6 +438,14 @@
           },
           "405": {
             "description": "A JJDispute status can only be set to ACCEPTED iff status is CONFIRMED. Update failed.",
+            "content": { "*/*": { "schema": { "type": "object" } } }
+          },
+          "409": {
+            "description": "The JJDispute is assigned to a different VTC user. Update failed.",
+            "content": { "*/*": { "schema": { "type": "object" } } }
+          },
+          "412": {
+            "description": "The court appearance was changed or removed after it was loaded. Refresh and try again.",
             "content": { "*/*": { "schema": { "type": "object" } } }
           },
           "500": {
@@ -2249,6 +2271,12 @@
             "minLength": 0,
             "type": "string",
             "nullable": true
+          },
+          "modifiedTs": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true
           },
           "amendments": {
             "$ref": "#/components/schemas/JJDisputeCourtAppearanceAmendments"

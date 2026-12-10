@@ -845,6 +845,8 @@ public partial class JJController : StaffControllerBase
     /// </summary>
     /// <param name="ticketNumber">Ticket number for a specific JJ Dispute record.</param>
     /// <param name="checkVTC">boolean to indicate need to check VTC assigned.</param>
+    /// <param name="courtAppearanceId">TCVP-3607 The court appearance shown to the user. Required when the dispute has court appearances.</param>
+    /// <param name="courtAppearanceModifiedTs">TCVP-3607 The modifiedTs of that court appearance, as it was loaded.</param>
     /// <param name="timeZone"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
@@ -855,6 +857,7 @@ public partial class JJController : StaffControllerBase
     /// <response code="404">JJDispute record not found. Update failed.</response>
     /// <response code="405">A JJDispute status can only be set to ACCEPTED iff status is CONFIRMED. Update failed.</response>
     /// <response code="409">The JJDispute has already been assigned to a different user. JJDispute cannot be modified until assigned time expires.</response>
+    /// <response code="412">The court appearance was changed or removed since the dispute was opened. Refresh and try again.</response>
     /// <response code="500">There was a server error that prevented the update from completing successfully.</response>
     [HttpPut("{ticketNumber}/accept")]
     [ProducesResponseType(StatusCodes.Status200OK)]
@@ -864,12 +867,15 @@ public partial class JJController : StaffControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status405MethodNotAllowed)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
+    [ProducesResponseType(StatusCodes.Status412PreconditionFailed)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     [KeycloakAuthorize(Resources.JJDispute, Scopes.Accept)]
     public async Task<IActionResult> AcceptJJDisputeAsync(
         string ticketNumber,
         bool checkVTC,
-        [FromHeader(Name = "X-Timezone")] string timeZone, 
+        [FromQuery] long? courtAppearanceId,
+        [FromQuery] DateTime? courtAppearanceModifiedTs,
+        [FromHeader(Name = "X-Timezone")] string timeZone,
         CancellationToken cancellationToken)
     {
         if (!ValidateTimeZone(timeZone, out TimeZoneInfo? timeZoneInfo, out IActionResult? validationResult))
@@ -882,8 +888,28 @@ public partial class JJController : StaffControllerBase
         try
         {
             var disputeLock = _disputeLockService.GetLock(ticketNumber, User.GetUsername());
-            await _jjDisputeService.AcceptJJDisputeAsync(ticketNumber, checkVTC, User, timeZoneInfo, cancellationToken);
+            await _jjDisputeService.AcceptJJDisputeAsync(ticketNumber, checkVTC, User, courtAppearanceId, courtAppearanceModifiedTs, timeZoneInfo, cancellationToken);
             return Ok();
+        }
+        catch (ApiException e) when (e.StatusCode == StatusCodes.Status412PreconditionFailed)
+        {
+            // TCVP-3607 the court appearance changed or was removed after the user opened the dispute.
+            // First error in the TCVP-3608 format: userMessage is shown to the user, detail is for developers.
+            // The generated client doesn't keep the 412 body, so fall back to its message without the empty "Status/Response" tail.
+            string detail = e.Response;
+            if (string.IsNullOrWhiteSpace(detail))
+            {
+                int statusIndex = e.Message.IndexOf("\n\nStatus");
+                detail = statusIndex > 0 ? e.Message[..statusIndex] : e.Message;
+            }
+            ProblemDetails problemDetails = new()
+            {
+                Status = e.StatusCode,
+                Title = "Court appearance changed",
+                Detail = detail
+            };
+            problemDetails.Extensions["userMessage"] = "This dispute has been updated since you opened it. Go back to the listing page, re-open the dispute, and try your action again.";
+            return new ObjectResult(problemDetails) { StatusCode = e.StatusCode };
         }
         catch (ApiException e) when (e.StatusCode == StatusCodes.Status400BadRequest)
         {
