@@ -1825,6 +1825,9 @@ namespace TrafficCourts.OrdsDataService.Generated.TCO.Client.V1
         [Newtonsoft.Json.JsonProperty("disputeRemarks", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public System.Collections.Generic.ICollection<JJDisputeRemark> DisputeRemarks { get; set; }
 
+        [Newtonsoft.Json.JsonProperty("disputeSourceTypeCd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public string DisputeSourceTypeCd { get; set; }
+
         [Newtonsoft.Json.JsonProperty("disputeStatusTypeCd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
         public string DisputeStatusTypeCd { get; set; }
 
