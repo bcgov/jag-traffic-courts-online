@@ -7,5 +7,32 @@ headers {
 }
 
 auth {
-  mode: none
+  mode: oauth2
+}
+
+auth:oauth2 {
+  grant_type: authorization_code
+  callback_url: {{authCallbackUrl}}
+  authorization_url: {{keycloakRealmUrl}}/protocol/openid-connect/auth
+  access_token_url: {{keycloakRealmUrl}}/protocol/openid-connect/token
+  refresh_token_url: {{keycloakRealmUrl}}/protocol/openid-connect/token
+  client_id: staff-portal
+  client_secret: 
+  scope: openid
+  state: 
+  pkce: true
+  credentials_placement: body
+  credentials_id: credentials
+  token_placement: header
+  token_header_prefix: Bearer
+  auto_fetch_token: true
+  auto_refresh_token: true
+}
+
+docs {
+  Requests inherit the collection's OAuth2 sign-in: the Keycloak authorization code flow with PKCE, as the `staff-portal` client, in a Bruno browser window (IDIR). Bruno stores the token and refreshes it, and adds it as a Bearer header to every request whose auth is "inherit".
+  
+  First request: Bruno opens the sign-in window. To sign in again, use Collection settings > Auth > Get Access Token.
+  
+  The environment sets `keycloakRealmUrl` and `authCallbackUrl` (a redirect URI the `staff-portal` client allows: the local portal address).
 }
