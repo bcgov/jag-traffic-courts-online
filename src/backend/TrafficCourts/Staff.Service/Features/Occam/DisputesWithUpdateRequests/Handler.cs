@@ -2,6 +2,7 @@ using MediatR;
 using System.Globalization;
 using System.Text;
 using TrafficCourts.Domain.Models;
+using TrafficCourts.Domain.Enums;
 using TrafficCourts.OrdsDataService.Occam;
 using TrafficCourts.Staff.Service.Services;
 
@@ -12,12 +13,14 @@ public class Handler : IRequestHandler<Request, Response>
     private readonly IOccamDisputeWithUpdateRequestRepository _repository;
     private readonly AssignmentTimeouts _assignmentTimeouts;
     private readonly Serilog.ILogger _logger;
+    private readonly IStaffDocumentService _staffDocumentService;
 
-    public Handler(IOccamDisputeWithUpdateRequestRepository repository, AssignmentTimeouts assignmentTimeouts, Serilog.ILogger logger)
+    public Handler(IOccamDisputeWithUpdateRequestRepository repository, AssignmentTimeouts assignmentTimeouts, Serilog.ILogger logger, IStaffDocumentService documentService)
     {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
         _assignmentTimeouts = assignmentTimeouts ?? throw new ArgumentNullException(nameof(assignmentTimeouts));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _staffDocumentService = documentService ?? throw new ArgumentNullException(nameof(documentService));
     }
 
     public async Task<Response> Handle(Request request, CancellationToken cancellationToken)
@@ -38,7 +41,9 @@ public class Handler : IRequestHandler<Request, Response>
                 timeZoneInfo = TimeZoneInfo.FindSystemTimeZoneById("America/Vancouver");
             }
 
-            var response = CreateResponse(pagedCollection, timeZoneInfo);
+            // the update request document flags come from COMS, not the database, so they are only set for the
+            // current page and cannot be used to filter or sort
+            var response = await CreateResponseAsync(pagedCollection, timeZoneInfo, cancellationToken);
 
             return response;
         }
@@ -55,12 +60,12 @@ public class Handler : IRequestHandler<Request, Response>
         }
     }
 
-
-    private Response CreateResponse(OrdsDataService.OrdsDataServicePagedCollectionResponse<OccamDisputeWithUpdateRequest> pagedCollection, TimeZoneInfo timeZone)
+    private async Task<Response> CreateResponseAsync(OrdsDataService.OrdsDataServicePagedCollectionResponse<OccamDisputeWithUpdateRequest> pagedCollection, TimeZoneInfo timeZone, CancellationToken cancellationToken)
     {
         if (pagedCollection.Rows is not null)
         {
-            var items = pagedCollection.Rows.Select(row => Map(row, timeZone));
+            var items = pagedCollection.Rows.Select(row => Map(row, timeZone)).ToList();
+            await SetUpdateRequestDocumentFlagsAsync(pagedCollection.Rows, items, cancellationToken);
 
             var offset = pagedCollection.Offset;
             var pageSize = pagedCollection.Fetch;
@@ -70,6 +75,7 @@ public class Handler : IRequestHandler<Request, Response>
             int totalPages = (int)Math.Ceiling((double)totalRows / pageSize);
 
             var pagedList = new PagedOccamDisputeWithUpdateRequestListItemCollection(items, pageNumber, pageSize, pagedCollection.TotalRows);
+
             return new Response(pagedList);
         }
 
@@ -249,8 +255,6 @@ public class Handler : IRequestHandler<Request, Response>
                 "courthouseLocation"                    => "court_agen_nm",
                 "hearingDate"                           => "hearing_dt",
                 "updateRequest_OldestDate"              => "update_request_submitted_dt",
-                "updateRequest_HasChangeOfPlea"         => "update_request_change_of_plea_yn",
-                "updateRequest_HasAdjournmentDocument"  => "update_request_adjournment_document_yn",
                 _                                       => null
             };
 
@@ -332,6 +336,59 @@ public class Handler : IRequestHandler<Request, Response>
         };
     }
 
+    /// <summary>
+    /// The number of disputes on a page whose documents are looked up in COMS at the same time.
+    /// </summary>
+    private const int MaxConcurrentDocumentSearches = 4;
+
+    /// <summary>
+    /// Sets the document flags on each item from the files in COMS: the documents are not in the database.
+    /// </summary>
+    private async Task SetUpdateRequestDocumentFlagsAsync(IList<OccamDisputeWithUpdateRequest> rows, IList<OccamDisputeWithUpdateRequestListItemModel> items, CancellationToken cancellationToken)
+    {
+        var options = new ParallelOptions { MaxDegreeOfParallelism = MaxConcurrentDocumentSearches, CancellationToken = cancellationToken };
+
+        await Parallel.ForEachAsync(Enumerable.Range(0, rows.Count), options, async (index, token) =>
+        {
+            var dispute = rows[index];
+            var item = items[index];
+
+            if (!Guid.TryParse(dispute.notice_of_dispute_guid, out Guid noticeOfDisputeId))
+            {
+                _logger.Warning("Dispute {DisputeId} has no notice of dispute guid, its update request documents cannot be found", dispute.dispute_id);
+                return;
+            }
+
+            var search = new DocumentProperties
+            {
+                NoticeOfDisputeId = noticeOfDisputeId,
+                DocumentSource = DocumentSource.Citizen,
+                StaffReviewStatus = DisputeUpdateRequestStatus.PENDING.ToString(),
+            };
+
+            var files = await _staffDocumentService.FindFilesAsync(search, token);
+            var (hasAdjournment, hasWrittenReasons) = GetPendingUpdateRequestDocuments(files);
+
+            item.updateRequest_HasAdjournmentDocument = hasAdjournment ? "Y" : "N";
+            item.updateRequest_HasVTWRDocument = hasWrittenReasons ? "Y" : "N";
+        });
+    }
+
+    /// <summary>
+    /// Finds which document types are on a pending update request: files the disputant uploaded that staff have not yet accepted.
+    /// Rejected update requests delete their files, and accepted ones mark them ACCEPTED.
+    /// </summary>
+    internal static (bool HasAdjournment, bool HasWrittenReasons) GetPendingUpdateRequestDocuments(IEnumerable<FileMetadata> files)
+    {
+        string adjournment = UploadedDocumentType.Adjournment.GetDescription();
+        string writtenReasons = UploadedDocumentType.WrittenReasons.GetDescription();
+        string pending = DisputeUpdateRequestStatus.PENDING.ToString();
+
+        var pendingFiles = files.Where(f => f.DocumentSource == DocumentSource.Citizen && f.StaffReviewStatus == pending).ToList();
+
+        return (pendingFiles.Any(f => f.DocumentType == adjournment), pendingFiles.Any(f => f.DocumentType == writtenReasons));
+    }
+
     private OccamDisputeWithUpdateRequestListItemModel Map(OccamDisputeWithUpdateRequest dispute, TimeZoneInfo timeZone)
     {
         // all of the == "Y" stuff is a temporary hack to maintain V1 support in the front-end - should probably all be YesNo properties instead of unique enums
@@ -362,8 +419,8 @@ public class Handler : IRequestHandler<Request, Response>
             courtAgenName = dispute.court_agen_nm,
             hearingDate = dispute.hearing_dt,
             updateRequest_OldestDate = dispute.update_request_submitted_dt,
-            updateRequest_HasChangeOfPlea = dispute.update_request_change_of_plea_yn,
-            updateRequest_HasAdjournmentDocument = dispute.update_request_adjournment_document_yn,
+            updateRequest_HasVTWRDocument = "N",
+            updateRequest_HasAdjournmentDocument = "N",
         };
 
         listItem.UtcToLocalTime(timeZone);
