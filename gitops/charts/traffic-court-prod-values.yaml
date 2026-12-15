@@ -223,8 +223,16 @@ oracle-data-api:
   image:
     tag: "2.32.0"
     pullPolicy: Always
+  # Heap is a share of the container limit: 70% of 1536Mi is about 1 GiB, leaving room for non-heap (agents, threads)
+  resources:
+    limits:
+      cpu: 250m
+      memory: 1536Mi
+    requests:
+      cpu: 100m
+      memory: 768Mi
   env:
-    "JAVA_OPTS": ""
+    "JAVA_OPTS": "-XX:MaxRAMPercentage=70"
     "TZ": "America/Vancouver"
     "LOOKUP_REPOSITORY_SRC": "ords"
     "DISPUTE_REPOSITORY_SRC": "ords"
